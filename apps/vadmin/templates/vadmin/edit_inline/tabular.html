@@ -1,0 +1,133 @@
+{% load i18n admin_urls static admin_modify %}
+<div class="js-inline-admin-formset inline-group mb-4" id="{{ inline_admin_formset.formset.prefix }}-group"
+     data-inline-type="tabular"
+     data-inline-formset="{{ inline_admin_formset.inline_formset_data }}">
+  <div class="tabular inline-related {% if forloop.last %}last-related{% endif %}">
+    {{ inline_admin_formset.formset.management_form }}
+    <div class="card shadow-sm">
+        <div class="card-header bg-light d-flex justify-content-between align-items-center">
+            <h5 class="mb-0 text-primary">
+                {% if inline_admin_formset.formset.max_num == 1 %}
+                    {{ inline_admin_formset.opts.verbose_name|capfirst }}
+                {% else %}
+                    {{ inline_admin_formset.opts.verbose_name_plural|capfirst }}
+                {% endif %}
+            </h5>
+        </div>
+        
+        <div class="card-body p-0">
+            {{ inline_admin_formset.formset.non_form_errors }}
+            
+            <div class="table-responsive">
+                <table class="table table-striped table-hover mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="original" style="width: 0px; padding: 0px; border: none;"></th>
+                            {% for field in inline_admin_formset.fields %}
+                                <th class="column-{{ field.name }}{% if field.required %} required{% endif %}{% if field.widget.is_hidden %} hidden{% endif %}">
+                                    {{ field.label|capfirst }}
+                                    {% if field.help_text %}
+                                        <i class="bi bi-question-circle text-muted" data-bs-toggle="tooltip" title="{{ field.help_text|striptags }}"></i>
+                                    {% endif %}
+                                </th>
+                            {% endfor %}
+                            {% if inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission %}
+                                <th>{% translate "Delete?" %}</th>
+                            {% endif %}
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for inline_admin_form in inline_admin_formset %}
+                            {% if inline_admin_form.form.non_field_errors %}
+                                <tr class="row-form-errors"><td colspan="{{ inline_admin_form|cell_count }}" class="text-danger">{{ inline_admin_form.form.non_field_errors }}</td></tr>
+                            {% endif %}
+                            <tr class="form-row {% if inline_admin_form.original or inline_admin_form.show_url %}has_original{% endif %}"
+                                id="{{ inline_admin_formset.formset.prefix }}-{{ forloop.counter0 }}">
+                                <td class="original" style="width: 0px; padding: 0px; border: none;">
+                                    {% if inline_admin_form.original or inline_admin_form.show_url %}
+                                        <p>
+                                        {% if inline_admin_form.original %}
+                                            {{ inline_admin_form.original }}
+                                            {% if inline_admin_form.model_admin.show_change_link and inline_admin_form.model_admin.has_registered_model %}
+                                                <a href="{% url inline_admin_form.model_admin.opts|admin_urlname:'change' inline_admin_form.original.pk|admin_urlquote %}" class="{{ inline_admin_formset.has_change_permission|yesno:'inlinechangelink,inlineviewlink' }}">
+                                                    {% if inline_admin_formset.has_change_permission %}{% translate "Change" %}{% else %}{% translate "View" %}{% endif %}
+                                                </a>
+                                            {% endif %}
+                                        {% endif %}
+                                        {% if inline_admin_form.show_url %}
+                                            <a href="{{ inline_admin_form.absolute_url }}">{% translate "View on site" %}</a>
+                                        {% endif %}
+                                        </p>
+                                    {% endif %}
+                                    {% if inline_admin_form.needs_explicit_pk_field %}{{ inline_admin_form.pk_field.field }}{% endif %}
+                                    {% if inline_admin_form.fk_field %}{{ inline_admin_form.fk_field.field }}{% endif %}
+                                </td>
+                                
+                                {% for fieldset in inline_admin_form %}
+                                    {% for line in fieldset %}
+                                        {% for field in line %}
+                                            <td class="{% if field.field.name %}field-{{ field.field.name }}{% endif %}{% if field.field.is_hidden %} hidden{% endif %}">
+                                                {% if field.is_readonly %}
+                                                    <p class="form-control-plaintext">{{ field.contents }}</p>
+                                                {% else %}
+                                                    {{ field.field.errors.as_ul }}
+                                                    {{ field.field }}
+                                                {% endif %}
+                                            </td>
+                                        {% endfor %}
+                                    {% endfor %}
+                                {% endfor %}
+                                
+                                {% if inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission %}
+                                    <td class="delete">
+                                        {% if inline_admin_form.original %}
+                                            {{ inline_admin_form.deletion_field.field }}
+                                        {% endif %}
+                                    </td>
+                                {% endif %}
+                            </tr>
+                        {% endfor %}
+                        
+                        {# Explicit empty form row for dynamic add #}
+                        <tr class="form-row empty-form" id="{{ inline_admin_formset.formset.prefix }}-empty" style="display: none;">
+                            {% with inline_admin_formset.empty_form as inline_admin_form %}
+                            <td class="original" style="width: 0px; padding: 0px; border: none;">
+                                {% if inline_admin_form.needs_explicit_pk_field %}{{ inline_admin_form.pk_field.field }}{% endif %}
+                                {% if inline_admin_form.fk_field %}{{ inline_admin_form.fk_field.field }}{% endif %}
+                            </td>
+                            {% for fieldset in inline_admin_form %}
+                                {% for line in fieldset %}
+                                    {% for field in line %}
+                                        <td class="{% if field.field.name %}field-{{ field.field.name }}{% endif %}{% if field.field.is_hidden %} hidden{% endif %}">
+                                            {% if field.is_readonly %}
+                                                <p class="form-control-plaintext">{{ field.contents }}</p>
+                                            {% else %}
+                                                {{ field.field.errors.as_ul }}
+                                                {{ field.field }}
+                                            {% endif %}
+                                        </td>
+                                    {% endfor %}
+                                {% endfor %}
+                            {% endfor %}
+                            {% if inline_admin_formset.formset.can_delete and inline_admin_formset.has_delete_permission %}
+                                <td class="delete">
+                                    <span class="inline-deletelink text-danger" style="cursor:pointer">{% translate "Remove" %}</span>
+                                </td>
+                            {% endif %}
+                            {% endwith %}
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            {% if inline_admin_formset.formset.max_num > 0 and inline_admin_formset.has_add_permission %}
+                <div class="add-row p-3 bg-light border-top">
+                    <a href="#" class="btn btn-sm btn-outline-primary add-handler">
+                        <i class="bi bi-plus-lg"></i> {% blocktrans with verbose_name=inline_admin_formset.opts.verbose_name|capfirst %}Add another {{ verbose_name }}{% endblocktrans %}
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+{% extends "vadmin/base.html" %}
+{% load i18n static %}
+
+{% block title %}{{ title }} | {{ site_title|default:_('Vivid Admin') }}{% endblock %}
+
+{% block breadcrumbs %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{% url 'admin:index' %}">{% trans 'Home' %}</a></li>
+        {% if title %}
+        <li class="breadcrumb-item active" aria-current="page">{{ title }}</li>
+        {% endif %}
+    </ol>
+</nav>
+{% endblock %}
+
+{% block content %}
+<div class="row">
+    {% if app_list %}
+        {% for app in app_list %}
+        <div class="col-12 mb-4">
+            <div class="card h-100">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">{{ app.name }}</h5>
+                    <span class="badge bg-light text-dark">{{ app.models|length }}</span>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for model in app.models %}
+                    <a href="{{ model.admin_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+                        <div>
+                            {% if model.name %}{{ model.name }}{% else %}{{ model.object_name }}{% endif %}
+                        </div>
+                        <div>
+                            <div class="btn-group" role="group">
+                                {% if model.add_url %}
+                                <a href="{{ model.add_url }}" class="btn btn-sm btn-outline-success" title="{% trans 'Add' %}">
+                                    <i class="fas fa-plus"></i> {% trans 'Add' %}
+                                </a>
+                                {% endif %}
+                                {% if model.admin_url %}
+                                <a href="{{ model.admin_url }}" class="btn btn-sm btn-outline-primary" title="{% trans 'Change' %}">
+                                    <i class="fas fa-edit"></i> {% trans 'Change' %}
+                                </a>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="col-12">
+            <div class="alert alert-warning">
+                {% trans "You don't have permission to edit anything." %}
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

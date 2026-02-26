@@ -1,0 +1,17 @@
+.DS_Store
+.env
+.env.dev
+.env.test
+.env.test.local
+.env.local
+.env.test
+.env.test.local
+.env.local
+.trae
+.venv
+.coverage
+.env.prod
+test_vivid_admin
+htmlcov
+.pytest_cache
+__pycache__

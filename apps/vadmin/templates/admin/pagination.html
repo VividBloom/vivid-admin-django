@@ -1,0 +1,23 @@
+{% load i18n vadmin_tags %}
+<nav class="d-flex justify-content-between align-items-center mt-3" aria-label="{% trans 'Page navigation' %}">
+    <div class="text-muted small">
+        {{ cl.result_count }} 
+        {% if cl.result_count == 1 %}
+            {{ cl.opts.verbose_name }}
+        {% else %}
+            {{ cl.opts.verbose_name_plural }}
+        {% endif %}
+        {% if show_all_url %}
+            &nbsp;&nbsp;<a href="{{ show_all_url }}" class="text-decoration-none">{% trans 'Show all' %}</a>
+        {% endif %}
+        {% if cl.formset and cl.result_count %}<input type="submit" name="_save" class="btn btn-sm btn-outline-primary ms-2" value="{% trans 'Save' %}">{% endif %}
+    </div>
+
+    {% if pagination_required %}
+    <ul class="pagination pagination-sm mb-0">
+        {% for i in page_range %}
+            {% vadmin_paginator_number cl i %}
+        {% endfor %}
+    </ul>
+    {% endif %}
+</nav>

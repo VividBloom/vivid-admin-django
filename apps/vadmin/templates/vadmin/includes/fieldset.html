@@ -1,0 +1,44 @@
+<div class="card mb-4 module aligned {{ fieldset.classes }}">
+    {% if fieldset.name %}
+    <div class="card-header">
+        <h5 class="mb-0">{{ fieldset.name }}</h5>
+        {% if fieldset.description %}
+        <div class="description text-muted small">{{ fieldset.description|safe }}</div>
+        {% endif %}
+    </div>
+    {% endif %}
+    <div class="card-body">
+        {% for line in fieldset %}
+        <div class="form-row mb-3 {% if line.fields|length == 1 and line.errors %} has-error{% endif %}{% if not line.has_visible_field %} hidden{% endif %}{% for field in line %}{% if field.field.name %} field-{{ field.field.name }}{% endif %}{% endfor %}">
+            {% if line.fields|length == 1 %}{{ line.errors }}{% endif %}
+            <div class="row">
+            {% for field in line %}
+                <div class="{% if line.fields|length > 1 %}col-md-6{% else %}col-md-12{% endif %} {% if not line.fields|length == 1 %} fieldBox{% if field.field.name %} field-{{ field.field.name }}{% endif %}{% if not field.is_readonly and field.errors %} errors{% endif %}{% if field.field.is_hidden %} hidden{% endif %}{% elif field.is_checkbox %} checkbox-row{% endif %}">
+                    {% if not line.fields|length == 1 and not field.is_readonly %}{{ field.errors }}{% endif %}
+                    {% if field.is_checkbox %}
+                        <div class="form-check">
+                            {{ field.field }}
+                            {{ field.label_tag }}
+                        </div>
+                    {% else %}
+                        <div class="form-group">
+                            {% if field.is_readonly %}
+                                <label>{{ field.label_tag }}</label>
+                                <div class="readonly form-control-plaintext">{{ field.contents }}</div>
+                            {% else %}
+                                {{ field.label_tag }}
+                                {{ field.field }}
+                            {% endif %}
+                            
+                            {% if field.field.help_text %}
+                            <div class="help-text text-muted small">{{ field.field.help_text|safe }}</div>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
