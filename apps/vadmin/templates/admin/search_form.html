@@ -5,7 +5,7 @@
         <div class="input-group">
             <input type="text" class="form-control" size="40" name="{{ search_var }}" value="{{ cl.query }}" id="searchbar" placeholder="{% trans 'Search' %} {{ cl.opts.verbose_name_plural|capfirst }}"{% if cl.search_help_text %} aria-describedby="searchbar_helptext"{% endif %}>
             <button type="submit" class="btn btn-primary">
-                <i class="bi bi-search"></i> {% trans 'Search' %}
+                <i class="fas fa-search"></i> {% trans 'Search' %}
             </button>
         </div>
         

@@ -27,7 +27,7 @@
                                 <th class="column-{{ field.name }}{% if field.required %} required{% endif %}{% if field.widget.is_hidden %} hidden{% endif %}">
                                     {{ field.label|capfirst }}
                                     {% if field.help_text %}
-                                        <i class="bi bi-question-circle text-muted" data-bs-toggle="tooltip" title="{{ field.help_text|striptags }}"></i>
+                                        <i class="fas fa-question-circle text-muted" data-bs-toggle="tooltip" title="{{ field.help_text|striptags }}"></i>
                                     {% endif %}
                                 </th>
                             {% endfor %}
@@ -123,7 +123,7 @@
             {% if inline_admin_formset.formset.max_num > 0 and inline_admin_formset.has_add_permission %}
                 <div class="add-row p-3 bg-light border-top">
                     <a href="#" class="btn btn-sm btn-outline-primary add-handler">
-                        <i class="bi bi-plus-lg"></i> {% blocktrans with verbose_name=inline_admin_formset.opts.verbose_name|capfirst %}Add another {{ verbose_name }}{% endblocktrans %}
+                        <i class="fas fa-plus"></i> {% blocktrans with verbose_name=inline_admin_formset.opts.verbose_name|capfirst %}Add another {{ verbose_name }}{% endblocktrans %}
                     </a>
                 </div>
             {% endif %}

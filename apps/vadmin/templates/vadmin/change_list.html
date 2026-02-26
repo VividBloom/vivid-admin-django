@@ -58,8 +58,14 @@
     
     <div class="module{% if cl.has_filters %} filtered{% endif %}" id="changelist">
       <div class="row">
-        <div class="{% if cl.has_filters %}col-md-9{% else %}col-md-12{% endif %}">
+        <div class="{% if cl.has_filters %}col-md-9 col-12{% else %}col-12{% endif %}">
             
+            {% if cl.has_filters %}
+            <button class="btn btn-primary mb-3 d-md-none w-100" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasFilters" aria-controls="offcanvasFilters">
+                <i class="fas fa-filter"></i> {% trans 'Filters' %}
+            </button>
+            {% endif %}
+
             {% block search %}{% search_form cl %}{% endblock %}
             
             {% block date_hierarchy %}{% if cl.date_hierarchy %}{% date_hierarchy cl %}{% endif %}{% endblock %}
@@ -87,8 +93,8 @@
         </div>
         
         {% if cl.has_filters %}
-        <div class="col-md-3">
-            <div class="card shadow-sm">
+        <div class="col-md-3 d-none d-md-block">
+            <div class="card shadow-sm sticky-top" style="top: 20px; z-index: 1;">
                 <div class="card-header bg-light">
                     <h5 class="mb-0">{% trans 'Filter' %}</h5>
                 </div>
@@ -103,8 +109,22 @@
                 </div>
             </div>
         </div>
+        
+        <!-- Mobile Offcanvas Filters -->
+        <div class="offcanvas offcanvas-end" tabindex="-1" id="offcanvasFilters" aria-labelledby="offcanvasFiltersLabel">
+            <div class="offcanvas-header">
+                <h5 class="offcanvas-title" id="offcanvasFiltersLabel">{% trans 'Filter' %}</h5>
+                <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+            </div>
+            <div class="offcanvas-body">
+                <div id="changelist-filter-mobile">
+                    {% for spec in cl.filter_specs %}{% admin_list_filter cl spec %}{% endfor %}
+                </div>
+            </div>
+        </div>
         {% endif %}
       </div>
     </div>
   </div>
+
 {% endblock %}

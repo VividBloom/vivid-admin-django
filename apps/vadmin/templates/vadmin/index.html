@@ -7,31 +7,31 @@
 <div class="row">
     {% if app_list %}
         {% for app in app_list %}
-        <div class="col-md-6 col-lg-4 mb-4">
-            <div class="card h-100">
+        <div class="col-12 col-sm-6 col-lg-4 col-xl-3 mb-4">
+            <div class="card h-100 shadow-sm">
                 <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
-                    <h5 class="mb-0">{{ app.name }}</h5>
-                    <span class="badge bg-light text-dark">{{ app.models|length }}</span>
+                    <h5 class="mb-0 text-truncate" title="{{ app.name }}">{{ app.name }}</h5>
+                    <span class="badge bg-light text-dark rounded-pill">{{ app.models|length }}</span>
                 </div>
                 <div class="list-group list-group-flush">
                     {% for model in app.models %}
-                    <a href="{{ model.admin_url }}" class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
-                        <div>
+                    <div class="list-group-item d-flex justify-content-between align-items-center">
+                        <a href="{{ model.admin_url }}" class="text-decoration-none text-dark flex-grow-1 text-truncate pe-2" title="{% if model.name %}{{ model.name }}{% else %}{{ model.object_name }}{% endif %}">
                             {% if model.name %}{{ model.name }}{% else %}{{ model.object_name }}{% endif %}
-                        </div>
-                        <div>
+                        </a>
+                        <div class="btn-group btn-group-sm">
                             {% if model.add_url %}
-                            <a href="{{ model.add_url }}" class="btn btn-sm btn-outline-success" title="{% trans 'Add' %}">
+                            <a href="{{ model.add_url }}" class="btn btn-outline-success" title="{% trans 'Add' %}">
                                 <i class="fas fa-plus"></i>
                             </a>
                             {% endif %}
                             {% if model.admin_url %}
-                            <a href="{{ model.admin_url }}" class="btn btn-sm btn-outline-primary" title="{% trans 'Change' %}">
+                            <a href="{{ model.admin_url }}" class="btn btn-outline-primary" title="{% trans 'Change' %}">
                                 <i class="fas fa-edit"></i>
                             </a>
                             {% endif %}
                         </div>
-                    </a>
+                    </div>
                     {% endfor %}
                 </div>
             </div>

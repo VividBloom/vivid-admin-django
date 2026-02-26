@@ -1,12 +1,12 @@
 {% load i18n admin_urls %}
-<div class="submit-row d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
-    <div>
+<div class="submit-row d-flex flex-column flex-md-row justify-content-between align-items-center mt-4 pt-3 border-top gap-3">
+    <div class="w-100 w-md-auto">
         {% if show_delete_link and original %}
             {% url opts|admin_urlname:'delete' original.pk|admin_urlquote as delete_url %}
-            <a href="{% add_preserved_filters delete_url %}" class="btn btn-danger deletelink">{% trans "Delete" %}</a>
+            <a href="{% add_preserved_filters delete_url %}" class="btn btn-danger w-100 w-md-auto deletelink">{% trans "Delete" %}</a>
         {% endif %}
     </div>
-    <div class="d-flex gap-2">
+    <div class="d-grid gap-2 d-md-flex justify-content-md-end w-100 w-md-auto">
         {% if show_save_as_new %}<input type="submit" value="{% trans 'Save as new' %}" name="_saveasnew" class="btn btn-secondary">{% endif %}
         {% if show_save_and_add_another %}<input type="submit" value="{% trans 'Save and add another' %}" name="_addanother" class="btn btn-success">{% endif %}
         {% if show_save_and_continue %}<input type="submit" value="{% if can_change %}{% trans 'Save and continue editing' %}{% else %}{% trans 'Save and view' %}{% endif %}" name="_continue" class="btn btn-info text-white">{% endif %}
