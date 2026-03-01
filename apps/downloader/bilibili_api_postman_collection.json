@@ -1,0 +1,169 @@
+{
+	"info": {
+		"_postman_id": "bilibili-downloader-api",
+		"name": "Bilibili Downloader API",
+		"description": "API collection for Bilibili Video Downloader service.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Single Video Download",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"url\": \"https://www.bilibili.com/video/BV1xx411c7mD\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/download/bilibili/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"download",
+						"bilibili",
+						""
+					]
+				},
+				"description": "Parse a single video URL and return the download link."
+			},
+			"response": []
+		},
+		{
+			"name": "2. Collection Video Download",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"url\": \"https://www.bilibili.com/video/BV1Q4411M7Zt\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/download/bilibili/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"download",
+						"bilibili",
+						""
+					]
+				},
+				"description": "Parse a collection video URL and return the list of download links."
+			},
+			"response": []
+		},
+		{
+			"name": "3. Not Logged In (Redirect)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"url\": \"https://www.bilibili.com/video/BV1xx411c7mD\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/download/bilibili/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"download",
+						"bilibili",
+						""
+					]
+				},
+				"description": "If not logged in, this request will return a 302 Redirect to the Bilibili login page."
+			},
+			"response": []
+		},
+		{
+			"name": "4. Login Callback (Simulated)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{base_url}}/api/download/bilibili/callback/?code=dummy_code",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"download",
+						"bilibili",
+						"callback",
+						""
+					],
+					"query": [
+						{
+							"key": "code",
+							"value": "dummy_code"
+						}
+					]
+				},
+				"description": "Simulate the callback from Bilibili OAuth login."
+			},
+			"response": []
+		},
+		{
+			"name": "5. Invalid URL",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"url\": \"https://www.google.com\"\n}"
+				},
+				"url": {
+					"raw": "{{base_url}}/api/download/bilibili/",
+					"host": [
+						"{{base_url}}"
+					],
+					"path": [
+						"api",
+						"download",
+						"bilibili",
+						""
+					]
+				},
+				"description": "Test with an invalid URL to verify 400 Bad Request response."
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "http://localhost:8000",
+			"type": "string"
+		}
+	]
+}

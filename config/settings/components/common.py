@@ -29,6 +29,7 @@ INSTALLED_APPS = [
     'apps.users',
     'apps.system',
     'apps.content',
+    'apps.downloader',
 ]
 
 MIDDLEWARE = [

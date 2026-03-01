@@ -30,6 +30,7 @@ urlpatterns = [
     path('api/whisper/', include('apps.whisper.urls')),
     path('api/translation/', include('apps.translation.urls')),
     path('api/monitoring/', include('apps.monitoring.urls')),
+    path('api/downloads/', include('apps.downloader.urls')),
     path('api/vadmin/', include('apps.vadmin.urls')),
 ]
 
