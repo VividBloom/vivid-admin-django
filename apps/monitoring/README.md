@@ -94,3 +94,250 @@ python manage.py test apps.monitoring
 | 版本 | 日期 | 说明 |
 | :--- | :--- | :--- |
 | v1.0.0 | 2023-10-01 | 初始版本，包含 SQL 日志与 Celery 监控 |
+
+
+## 前端调用示例
+
+### Worker 状态 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: Worker 状态
+ * 目标URL: `/api/monitoring/celery/workers/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/monitoring/celery/workers/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/monitoring/celery/workers/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 队列统计 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 队列统计
+ * 目标URL: `/api/monitoring/celery/queue_stats/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/monitoring/celery/queue_stats/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/monitoring/celery/queue_stats/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 任务列表 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 任务列表
+ * 目标URL: `/api/monitoring/tasks/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/monitoring/tasks/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/monitoring/tasks/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 任务详情 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 任务详情
+ * 目标URL: `/api/monitoring/tasks/{id}/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/monitoring/tasks/{id}/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/monitoring/tasks/{id}/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+

@@ -124,3 +124,616 @@ python manage.py test apps.content
 | 版本 | 日期 | 说明 |
 | :--- | :--- | :--- |
 | v1.0.0 | 2023-10-01 | 初始版本，包含文章、分类、标签与文件管理 |
+
+
+## 前端调用示例
+
+### 文章列表 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 文章列表
+ * 目标URL: `/api/content/articles/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/content/articles/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/content/articles/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 创建文章 (POST)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 创建文章
+ * 目标URL: `/api/content/articles/`
+ * 请求方法: POST
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'POST',
+    url: '`/api/content/articles/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    data: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending POST request to `/api/content/articles/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 文章详情 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 文章详情
+ * 目标URL: `/api/content/articles/{id}/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/content/articles/{id}/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/content/articles/{id}/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 更新文章 (PUT)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 更新文章
+ * 目标URL: `/api/content/articles/{id}/`
+ * 请求方法: PUT
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'PUT',
+    url: '`/api/content/articles/{id}/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    data: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending PUT request to `/api/content/articles/{id}/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 删除文章 (DELETE)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 删除文章
+ * 目标URL: `/api/content/articles/{id}/`
+ * 请求方法: DELETE
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'DELETE',
+    url: '`/api/content/articles/{id}/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    data: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending DELETE request to `/api/content/articles/{id}/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 分类列表 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 分类列表
+ * 目标URL: `/api/content/categories/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/content/categories/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/content/categories/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 分类详情 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 分类详情
+ * 目标URL: `/api/content/categories/{id}/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/content/categories/{id}/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/content/categories/{id}/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 标签列表 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 标签列表
+ * 目标URL: `/api/content/tags/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/content/tags/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/content/tags/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 文件列表 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 文件列表
+ * 目标URL: `/api/content/files/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/content/files/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/content/files/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
+
+### 文件详情 (GET)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 文件详情
+ * 目标URL: `/api/content/files/{id}/`
+ * 请求方法: GET
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'GET',
+    url: '`/api/content/files/{id}/`',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    params: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending GET request to `/api/content/files/{id}/`...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+

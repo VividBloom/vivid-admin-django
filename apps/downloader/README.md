@@ -142,3 +142,67 @@ python manage.py test apps.downloader
   - 实现 Wbi 签名与 Dash 流解析
   - 实现多线程分片下载与断点续传
   - 集成 FFmpeg 合并功能
+
+
+## 前端调用示例
+
+### 2.1 获取下载链接 (POST)
+
+#### 前端调用示例
+
+```javascript
+/**
+ * 接口名称: 2.1 获取下载链接
+ * 目标URL: /api/download/bilibili/
+ * 请求方法: POST
+ * 运行说明: 请确保项目中已安装 axios (npm install axios)，并已获取有效的认证 Token (如需)。
+ * 预期输出: 控制台输出接口响应数据，或在请求失败时输出错误详情。
+ */
+
+import axios from 'axios';
+
+// 创建 axios 实例
+const client = axios.create({
+    baseURL: 'http://localhost:8000', // 请根据实际环境调整
+    timeout: 5000,
+    headers: {
+        'Content-Type': 'application/json',
+        // 'X-CSRFToken': '...' // 如果使用 Session 认证，请在此添加 CSRF Token
+    }
+});
+
+// 请求参数示例
+const requestConfig = {
+    method: 'POST',
+    url: '/api/download/bilibili/',
+    // headers: { Authorization: 'Bearer <YOUR_TOKEN>' }, // 如果需要 JWT 认证
+    data: {
+        // 在此填写请求参数...
+    }
+};
+
+// 执行请求
+async function executeRequest() {
+    try {
+        console.log(`Sending POST request to /api/download/bilibili/...`);
+        const response = await client(requestConfig);
+        console.log('Response Status:', response.status);
+        console.log('Response Data:', JSON.stringify(response.data, null, 2));
+    } catch (error) {
+        if (error.response) {
+            // 服务器返回了状态码，但超出了 2xx 范围
+            console.error('Error Status:', error.response.status);
+            console.error('Error Data:', error.response.data);
+        } else if (error.request) {
+            // 请求已发出，但没有收到响应
+            console.error('No response received:', error.request);
+        } else {
+            // 设置请求时触发了错误
+            console.error('Request Error:', error.message);
+        }
+    }
+}
+
+executeRequest();
+```
+
