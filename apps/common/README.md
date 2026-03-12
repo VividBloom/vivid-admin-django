@@ -52,3 +52,36 @@ python manage.py test apps.common
 | 版本 | 日期 | 说明 |
 | :--- | :--- | :--- |
 | v1.0.0 | 2023-10-01 | 初始版本，包含 BaseAuditModel 与基础中间件 |
+
+<!-- AUTO-GENERATED: START -->
+## 接口列表
+
+| 接口名称 | URL | 方法 | 简述 |
+| --- | --- | --- | --- |
+
+## 前端调用示例
+
+## 统一响应格式
+
+所有接口返回以下统一结构：
+
+```json
+{ "code": 200, "message": "success", "data": {} }
+```
+
+错误响应示例：
+
+```json
+{ "code": 400, "message": "参数校验失败", "data": null }
+```
+
+## 常见错误说明
+- 400 参数错误（ValidationError）
+- 401 未认证（NotAuthenticated/InvalidToken）
+- 403 权限不足（PermissionDenied）
+- 404 资源不存在（NotFound/ObjectDoesNotExist）
+- 405 方法不允许（MethodNotAllowed）
+- 429 请求过于频繁（Throttled）
+- 500 服务器内部错误
+<!-- AUTO-GENERATED: END -->
+

@@ -446,3 +446,505 @@ async function executeRequest() {
 executeRequest();
 ```
 
+<!-- AUTO-GENERATED: START -->
+## 接口列表
+
+| 接口名称 | URL | 方法 | 简述 |
+| --- | --- | --- | --- |
+| whisper_tasks_list | `/api/whisper/tasks/` | `GET` | None |
+| whisper_tasks_create | `/api/whisper/tasks/` | `POST` | None |
+| whisper_tasks_languages_retrieve | `/api/whisper/tasks/languages/` | `GET` | None |
+| whisper_tasks_upload_create | `/api/whisper/tasks/upload/` | `POST` | None |
+| whisper_tasks_destroy | `/api/whisper/tasks/{id}/` | `DELETE` | None |
+| whisper_tasks_retrieve | `/api/whisper/tasks/{id}/` | `GET` | None |
+| whisper_tasks_partial_update | `/api/whisper/tasks/{id}/` | `PATCH` | None |
+| whisper_tasks_update | `/api/whisper/tasks/{id}/` | `PUT` | None |
+| whisper_tasks_download_subtitle_retrieve | `/api/whisper/tasks/{id}/download_subtitle/` | `GET` | None |
+| whisper_tasks_status_retrieve | `/api/whisper/tasks/{id}/status/` | `GET` | None |
+
+## 前端调用示例
+
+### whisper_tasks_list (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/whisper/tasks/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### whisper_tasks_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/whisper/tasks/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### whisper_tasks_languages_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/whisper/tasks/languages/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/languages/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### whisper_tasks_upload_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/whisper/tasks/upload/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/upload/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### whisper_tasks_destroy (DELETE)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'DELETE',
+      url: '/api/whisper/tasks/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/{id}/', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### whisper_tasks_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/whisper/tasks/{id}/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/{id}/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### whisper_tasks_partial_update (PATCH)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PATCH',
+      url: '/api/whisper/tasks/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/{id}/', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### whisper_tasks_update (PUT)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PUT',
+      url: '/api/whisper/tasks/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/{id}/', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### whisper_tasks_download_subtitle_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/whisper/tasks/{id}/download_subtitle/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/{id}/download_subtitle/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### whisper_tasks_status_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/whisper/tasks/{id}/status/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/whisper/tasks/{id}/status/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+## 统一响应格式
+
+所有接口返回以下统一结构：
+
+```json
+{ "code": 200, "message": "success", "data": {} }
+```
+
+错误响应示例：
+
+```json
+{ "code": 400, "message": "参数校验失败", "data": null }
+```
+
+## 常见错误说明
+- 400 参数错误（ValidationError）
+- 401 未认证（NotAuthenticated/InvalidToken）
+- 403 权限不足（PermissionDenied）
+- 404 资源不存在（NotFound/ObjectDoesNotExist）
+- 405 方法不允许（MethodNotAllowed）
+- 429 请求过于频繁（Throttled）
+- 500 服务器内部错误
+<!-- AUTO-GENERATED: END -->
+

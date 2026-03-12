@@ -536,3 +536,1069 @@ async function executeRequest() {
 executeRequest();
 ```
 
+<!-- AUTO-GENERATED: START -->
+## 接口列表
+
+| 接口名称 | URL | 方法 | 简述 |
+| --- | --- | --- | --- |
+| system_configs_list | `/api/system/configs/` | `GET` | None |
+| system_configs_create | `/api/system/configs/` | `POST` | None |
+| system_configs_destroy | `/api/system/configs/{id}/` | `DELETE` | None |
+| system_configs_retrieve | `/api/system/configs/{id}/` | `GET` | None |
+| system_configs_partial_update | `/api/system/configs/{id}/` | `PATCH` | None |
+| system_configs_update | `/api/system/configs/{id}/` | `PUT` | None |
+| system_dashboard_chart_data_retrieve | `/api/system/dashboard/chart_data/` | `GET` | None |
+| system_dashboard_stats_retrieve | `/api/system/dashboard/stats/` | `GET` | None |
+| system_dict_items_list | `/api/system/dict-items/` | `GET` | None |
+| system_dict_items_create | `/api/system/dict-items/` | `POST` | None |
+| system_dict_items_destroy | `/api/system/dict-items/{id}/` | `DELETE` | None |
+| system_dict_items_retrieve | `/api/system/dict-items/{id}/` | `GET` | None |
+| system_dict_items_partial_update | `/api/system/dict-items/{id}/` | `PATCH` | None |
+| system_dict_items_update | `/api/system/dict-items/{id}/` | `PUT` | None |
+| system_dicts_list | `/api/system/dicts/` | `GET` | None |
+| system_dicts_create | `/api/system/dicts/` | `POST` | None |
+| system_dicts_destroy | `/api/system/dicts/{id}/` | `DELETE` | None |
+| system_dicts_retrieve | `/api/system/dicts/{id}/` | `GET` | None |
+| system_dicts_partial_update | `/api/system/dicts/{id}/` | `PATCH` | None |
+| system_dicts_update | `/api/system/dicts/{id}/` | `PUT` | None |
+| system_logs_list | `/api/system/logs/` | `GET` | None |
+| system_logs_retrieve | `/api/system/logs/{id}/` | `GET` | None |
+
+## 前端调用示例
+
+### system_configs_list (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/configs/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/configs/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_configs_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/system/configs/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/configs/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_configs_destroy (DELETE)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'DELETE',
+      url: '/api/system/configs/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/configs/{id}/', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_configs_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/configs/{id}/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/configs/{id}/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_configs_partial_update (PATCH)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PATCH',
+      url: '/api/system/configs/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/configs/{id}/', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_configs_update (PUT)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PUT',
+      url: '/api/system/configs/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/configs/{id}/', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dashboard_chart_data_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/dashboard/chart_data/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dashboard/chart_data/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dashboard_stats_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/dashboard/stats/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dashboard/stats/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dict_items_list (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/dict-items/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dict-items/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dict_items_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/system/dict-items/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dict-items/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dict_items_destroy (DELETE)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'DELETE',
+      url: '/api/system/dict-items/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dict-items/{id}/', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dict_items_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/dict-items/{id}/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dict-items/{id}/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dict_items_partial_update (PATCH)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PATCH',
+      url: '/api/system/dict-items/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dict-items/{id}/', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dict_items_update (PUT)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PUT',
+      url: '/api/system/dict-items/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dict-items/{id}/', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dicts_list (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/dicts/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dicts/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dicts_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/system/dicts/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dicts/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dicts_destroy (DELETE)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'DELETE',
+      url: '/api/system/dicts/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dicts/{id}/', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dicts_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/dicts/{id}/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dicts/{id}/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dicts_partial_update (PATCH)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PATCH',
+      url: '/api/system/dicts/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dicts/{id}/', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_dicts_update (PUT)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PUT',
+      url: '/api/system/dicts/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/dicts/{id}/', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_logs_list (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/logs/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/logs/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### system_logs_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/system/logs/{id}/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/system/logs/{id}/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+## 统一响应格式
+
+所有接口返回以下统一结构：
+
+```json
+{ "code": 200, "message": "success", "data": {} }
+```
+
+错误响应示例：
+
+```json
+{ "code": 400, "message": "参数校验失败", "data": null }
+```
+
+## 常见错误说明
+- 400 参数错误（ValidationError）
+- 401 未认证（NotAuthenticated/InvalidToken）
+- 403 权限不足（PermissionDenied）
+- 404 资源不存在（NotFound/ObjectDoesNotExist）
+- 405 方法不允许（MethodNotAllowed）
+- 429 请求过于频繁（Throttled）
+- 500 服务器内部错误
+<!-- AUTO-GENERATED: END -->
+

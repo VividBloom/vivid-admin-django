@@ -471,3 +471,975 @@ async function executeRequest() {
 executeRequest();
 ```
 
+<!-- AUTO-GENERATED: START -->
+## 接口列表
+
+| 接口名称 | URL | 方法 | 简述 |
+| --- | --- | --- | --- |
+| translation_configs_list | `/api/translation/configs/` | `GET` | None |
+| translation_configs_create | `/api/translation/configs/` | `POST` | None |
+| translation_configs_destroy | `/api/translation/configs/{id}/` | `DELETE` | None |
+| translation_configs_retrieve | `/api/translation/configs/{id}/` | `GET` | None |
+| translation_configs_partial_update | `/api/translation/configs/{id}/` | `PATCH` | None |
+| translation_configs_update | `/api/translation/configs/{id}/` | `PUT` | None |
+| translation_glossary_list | `/api/translation/glossary/` | `GET` | None |
+| translation_glossary_create | `/api/translation/glossary/` | `POST` | None |
+| translation_glossary_destroy | `/api/translation/glossary/{id}/` | `DELETE` | None |
+| translation_glossary_retrieve | `/api/translation/glossary/{id}/` | `GET` | None |
+| translation_glossary_partial_update | `/api/translation/glossary/{id}/` | `PATCH` | None |
+| translation_glossary_update | `/api/translation/glossary/{id}/` | `PUT` | None |
+| translation_tasks_list | `/api/translation/tasks/` | `GET` | None |
+| translation_tasks_create | `/api/translation/tasks/` | `POST` | None |
+| translation_tasks_batch_create | `/api/translation/tasks/batch/` | `POST` | None |
+| translation_tasks_text_create | `/api/translation/tasks/text/` | `POST` | None |
+| translation_tasks_destroy | `/api/translation/tasks/{id}/` | `DELETE` | None |
+| translation_tasks_retrieve | `/api/translation/tasks/{id}/` | `GET` | None |
+| translation_tasks_partial_update | `/api/translation/tasks/{id}/` | `PATCH` | None |
+| translation_tasks_update | `/api/translation/tasks/{id}/` | `PUT` | None |
+
+## 前端调用示例
+
+### translation_configs_list (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/translation/configs/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/configs/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_configs_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/translation/configs/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/configs/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_configs_destroy (DELETE)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'DELETE',
+      url: '/api/translation/configs/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/configs/{id}/', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_configs_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/translation/configs/{id}/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/configs/{id}/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_configs_partial_update (PATCH)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PATCH',
+      url: '/api/translation/configs/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/configs/{id}/', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_configs_update (PUT)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PUT',
+      url: '/api/translation/configs/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/configs/{id}/', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_glossary_list (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/translation/glossary/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/glossary/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_glossary_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/translation/glossary/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/glossary/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_glossary_destroy (DELETE)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'DELETE',
+      url: '/api/translation/glossary/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/glossary/{id}/', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_glossary_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/translation/glossary/{id}/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/glossary/{id}/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_glossary_partial_update (PATCH)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PATCH',
+      url: '/api/translation/glossary/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/glossary/{id}/', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_glossary_update (PUT)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PUT',
+      url: '/api/translation/glossary/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/glossary/{id}/', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_tasks_list (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/translation/tasks/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/tasks/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_tasks_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/translation/tasks/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/tasks/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_tasks_batch_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/translation/tasks/batch/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/tasks/batch/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_tasks_text_create (POST)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'POST',
+      url: '/api/translation/tasks/text/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/tasks/text/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_tasks_destroy (DELETE)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'DELETE',
+      url: '/api/translation/tasks/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/tasks/{id}/', {
+      method: 'DELETE',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_tasks_retrieve (GET)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'GET',
+      url: '/api/translation/tasks/{id}/',
+      params: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/tasks/{id}/', {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' },
+
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_tasks_partial_update (PATCH)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PATCH',
+      url: '/api/translation/tasks/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/tasks/{id}/', {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+### translation_tasks_update (PUT)
+
+Axios 示例：
+```javascript
+import axios from 'axios';
+
+const client = axios.create({
+  baseURL: 'http://localhost:8000',
+  timeout: 5000,
+  headers: { 'Content-Type': 'application/json' }
+});
+
+async function callApi() {
+  try {
+    const res = await client.request({
+      method: 'PUT',
+      url: '/api/translation/tasks/{id}/',
+      data: {}
+    });
+    console.log(res.data); // { code, message, data }
+  } catch (e) {
+    if (e.response) console.error(e.response.data); // 标准化错误 { code, message }
+    else console.error(e.message);
+  }
+}
+callApi();
+```
+
+Fetch 示例：
+```javascript
+async function callApi() {
+  try {
+    const res = await fetch('/api/translation/tasks/{id}/', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({})
+    });
+    const data = await res.json();
+    console.log(data); // { code, message, data }
+  } catch (e) {
+    console.error(e);
+  }
+}
+callApi();
+```
+
+## 统一响应格式
+
+所有接口返回以下统一结构：
+
+```json
+{ "code": 200, "message": "success", "data": {} }
+```
+
+错误响应示例：
+
+```json
+{ "code": 400, "message": "参数校验失败", "data": null }
+```
+
+## 常见错误说明
+- 400 参数错误（ValidationError）
+- 401 未认证（NotAuthenticated/InvalidToken）
+- 403 权限不足（PermissionDenied）
+- 404 资源不存在（NotFound/ObjectDoesNotExist）
+- 405 方法不允许（MethodNotAllowed）
+- 429 请求过于频繁（Throttled）
+- 500 服务器内部错误
+<!-- AUTO-GENERATED: END -->
+
