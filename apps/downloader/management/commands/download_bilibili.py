@@ -1,6 +1,9 @@
-from django.core.management.base import BaseCommand
-from apps.downloader.services import DownloaderService
 import logging
+
+from django.core.management.base import BaseCommand
+
+from apps.downloader.services import DownloaderService
+
 
 class Command(BaseCommand):
     help = 'Download video from Bilibili'

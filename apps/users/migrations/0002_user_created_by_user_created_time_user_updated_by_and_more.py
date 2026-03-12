@@ -3,8 +3,9 @@
 import django.db.models.deletion
 import django.utils.timezone
 from django.conf import settings
-from django.db import migrations, models
 from django.contrib.auth.hashers import make_password
+from django.db import migrations, models
+
 
 def create_admin_user(apps, schema_editor):
     User = apps.get_model('users', 'User')

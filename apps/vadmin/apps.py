@@ -1,5 +1,6 @@
-from django.contrib.admin.apps import AdminConfig
 from django.apps import AppConfig
+from django.contrib.admin.apps import AdminConfig
+
 
 class VAdminConfig(AppConfig):
     default_auto_field = 'django.db.models.BigAutoField'

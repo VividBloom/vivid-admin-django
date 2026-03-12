@@ -1,9 +1,10 @@
 
-from django.core.management.base import BaseCommand
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
-from apps.system.models import Config, Dict, DictItem
+from django.core.management.base import BaseCommand
+
 from apps.content.models import Category
+from apps.system.models import Config, Dict, DictItem
 
 User = get_user_model()
 

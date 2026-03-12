@@ -1,11 +1,14 @@
-from django.test import TestCase, override_settings
-from django.db import connection
+import logging
+import time
+from unittest.mock import MagicMock, patch
+
 from django.conf import settings
-from unittest.mock import patch, MagicMock
+from django.db import connection
+from django.test import TestCase, override_settings
+
 from apps.monitoring.middleware import SQLMonitoringMiddleware
 from apps.monitoring.models import SQLLog
-import time
-import logging
+
 
 class SQLMonitoringTests(TestCase):
     def setUp(self):

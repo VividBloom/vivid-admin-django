@@ -1,11 +1,14 @@
+import datetime
+import json
+import os
+import traceback
+
+import whisper
 from celery import shared_task
 from django.conf import settings
+
 from .models import TranscriptionTask
-import whisper
-import os
-import datetime
-import traceback
-import json
+
 
 def format_timestamp(seconds):
     """Convert seconds to SRT timestamp format (HH:MM:SS,mmm)"""

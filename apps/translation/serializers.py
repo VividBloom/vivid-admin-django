@@ -1,5 +1,7 @@
 from rest_framework import serializers
-from .models import LLMConfig, Glossary, TranslationTask, TranslationCache
+
+from .models import Glossary, LLMConfig, TranslationCache, TranslationTask
+
 
 class LLMConfigSerializer(serializers.ModelSerializer):
     class Meta:

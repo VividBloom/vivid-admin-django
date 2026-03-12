@@ -1,12 +1,16 @@
-from rest_framework import viewsets, status, permissions
-from rest_framework.decorators import action
-from rest_framework.response import Response
+import os
+
 from django.conf import settings
 from django.http import FileResponse
-import os
+from rest_framework import permissions, status, viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
+
 from .models import TranscriptionTask
-from .serializers import TranscriptionTaskSerializer, TranscriptionTaskCreateSerializer
+from .serializers import (TranscriptionTaskCreateSerializer,
+                          TranscriptionTaskSerializer)
 from .tasks import transcribe_video_task
+
 
 class TranscriptionTaskViewSet(viewsets.ModelViewSet):
     """

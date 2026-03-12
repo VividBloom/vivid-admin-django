@@ -1,7 +1,7 @@
 from django import template
+from django.contrib.admin.views.main import PAGE_VAR
 from django.utils.html import format_html
 from django.utils.safestring import mark_safe
-from django.contrib.admin.views.main import PAGE_VAR
 
 register = template.Library()
 

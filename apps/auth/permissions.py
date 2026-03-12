@@ -1,5 +1,6 @@
-from rest_framework import permissions
 from django.contrib.auth.models import Permission
+from rest_framework import permissions
+
 
 class HasModelPermission(permissions.BasePermission):
     """

@@ -1,5 +1,6 @@
 from django.contrib import admin
 
+
 class BaseAuditAdmin(admin.ModelAdmin):
     """
     审计字段只读Admin基类

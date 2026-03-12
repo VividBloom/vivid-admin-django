@@ -1,9 +1,10 @@
 from django.contrib.admin import AdminSite
-from django.urls import path
 from django.template.response import TemplateResponse
+from django.urls import path
+from django.utils.decorators import method_decorator
 from django.utils.translation import gettext_lazy as _
 from django.views.decorators.cache import never_cache
-from django.utils.decorators import method_decorator
+
 
 class VAdminSite(AdminSite):
     site_header = _("Vivid Admin")

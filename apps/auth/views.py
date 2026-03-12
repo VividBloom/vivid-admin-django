@@ -1,15 +1,14 @@
-from rest_framework import viewsets, permissions, status
+from django.contrib.auth import get_user_model
+from django.contrib.auth.models import Group, Permission
+from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework_simplejwt.views import TokenObtainPairView
-from django.contrib.auth.models import Group, Permission
-from django.contrib.auth import get_user_model
-from .serializers import (
-    MyTokenObtainPairSerializer, UserSerializer, RoleSerializer, 
-    PermissionSerializer, MenuSerializer
-)
+
 from .models import Menu
 from .permissions import HasModelPermission
+from .serializers import (MenuSerializer, MyTokenObtainPairSerializer,
+                          PermissionSerializer, RoleSerializer, UserSerializer)
 
 User = get_user_model()
 

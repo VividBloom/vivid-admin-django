@@ -1,8 +1,9 @@
-from django.test import TestCase, Client
+import uuid
+
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group, Permission
+from django.test import Client, TestCase
 from django.urls import reverse
-import uuid
 
 User = get_user_model()
 

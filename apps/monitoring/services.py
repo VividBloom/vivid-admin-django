@@ -1,7 +1,9 @@
-from typing import Dict, Any, List
-from django.core.cache import cache
-from config.celery import app
 import logging
+from typing import Any, Dict, List
+
+from django.core.cache import cache
+
+from config.celery import app
 
 logger = logging.getLogger(__name__)
 

@@ -1,12 +1,13 @@
 
-from django.contrib import admin
-from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
-from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView, TokenVerifyView
-
+from django.contrib import admin
+from django.urls import include, path
 from django.views.generic import TemplateView
+from drf_spectacular.views import (SpectacularAPIView, SpectacularRedocView,
+                                   SpectacularSwaggerView)
+from rest_framework_simplejwt.views import (TokenObtainPairView,
+                                            TokenRefreshView, TokenVerifyView)
 
 urlpatterns = [
     path('', TemplateView.as_view(template_name='index.html'), name='home'),
@@ -32,6 +33,7 @@ urlpatterns = [
     path('api/monitoring/', include('apps.monitoring.urls')),
     path('api/downloads/', include('apps.downloader.urls')),
     path('api/vadmin/', include('apps.vadmin.urls')),
+    path('api/v1/unwatermark/', include('apps.unwatermark.urls')),
 ]
 
 if settings.DEBUG:

@@ -1,6 +1,7 @@
 
 import random
 
+
 class PrimaryReplicaRouter:
     """
     读写分离路由器

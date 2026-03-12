@@ -1,16 +1,15 @@
-from rest_framework import viewsets, status, permissions
+from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from .models import TranslationTask, LLMConfig, Glossary
-from .serializers import (
-    TranslationTaskSerializer, 
-    TranslationRequestSerializer, 
-    BatchTranslationRequestSerializer,
-    GlossarySerializer,
-    LLMConfigSerializer
-)
+
+from .models import Glossary, LLMConfig, TranslationTask
+from .serializers import (BatchTranslationRequestSerializer,
+                          GlossarySerializer, LLMConfigSerializer,
+                          TranslationRequestSerializer,
+                          TranslationTaskSerializer)
 from .services import TranslationService
 from .tasks import translate_text_task
+
 
 class TranslationTaskViewSet(viewsets.ModelViewSet):
     queryset = TranslationTask.objects.all().order_by('-created_time')

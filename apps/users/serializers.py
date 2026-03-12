@@ -1,7 +1,9 @@
 
-from rest_framework import serializers
 from django.contrib.auth.models import Group, Permission
-from .models import User, Role
+from rest_framework import serializers
+
+from .models import Role, User
+
 
 class PermissionSerializer(serializers.ModelSerializer):
     class Meta:

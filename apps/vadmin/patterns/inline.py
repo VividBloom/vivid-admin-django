@@ -1,8 +1,10 @@
+from functools import partial
+
+from django import forms
 from django.contrib import admin
 from django.contrib.admin.options import InlineModelAdmin
-from django import forms
-from functools import partial
 from django.forms.formsets import DELETION_FIELD_NAME
+
 
 class VInlineModelAdmin(InlineModelAdmin):
     """

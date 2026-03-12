@@ -1,5 +1,7 @@
 from django.contrib import admin
+
 from .models import DownloadTask
+
 
 @admin.register(DownloadTask)
 class DownloadTaskAdmin(admin.ModelAdmin):

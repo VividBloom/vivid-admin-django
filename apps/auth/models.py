@@ -1,7 +1,9 @@
-from django.db import models
 from django.contrib.auth.models import Group, Permission
+from django.db import models
 from django.utils.translation import gettext_lazy as _
+
 from apps.common.models import BaseAuditModel
+
 
 class RoleProfile(BaseAuditModel):
     """角色扩展信息（实现角色继承）"""

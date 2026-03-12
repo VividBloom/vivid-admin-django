@@ -1,5 +1,6 @@
 from django.contrib.admin import helpers
 
+
 class VInlineAdminFormSet(helpers.InlineAdminFormSet):
     """
     Custom InlineAdminFormSet that supports empty_form property for dynamic inlines.

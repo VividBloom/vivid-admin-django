@@ -1,7 +1,8 @@
 
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from .views import ArticleViewSet, CategoryViewSet, TagViewSet, FileViewSet
+
+from .views import ArticleViewSet, CategoryViewSet, FileViewSet, TagViewSet
 
 router = DefaultRouter()
 router.register(r'articles', ArticleViewSet)

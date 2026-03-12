@@ -1,8 +1,11 @@
 
-from rest_framework import viewsets, permissions, filters
 from django_filters.rest_framework import DjangoFilterBackend
-from .models import Article, Category, Tag, File
-from .serializers import ArticleSerializer, CategorySerializer, TagSerializer, FileSerializer
+from rest_framework import filters, permissions, viewsets
+
+from .models import Article, Category, File, Tag
+from .serializers import (ArticleSerializer, CategorySerializer,
+                          FileSerializer, TagSerializer)
+
 
 class ArticleViewSet(viewsets.ModelViewSet):
     queryset = Article.objects.all().select_related('author', 'category').prefetch_related('tags')

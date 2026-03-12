@@ -1,7 +1,9 @@
 from django.contrib import admin
-from django_celery_results.models import TaskResult
 from django_celery_results.admin import TaskResultAdmin
+from django_celery_results.models import TaskResult
+
 from .models import SQLLog
+
 
 @admin.register(SQLLog)
 class SQLLogAdmin(admin.ModelAdmin):

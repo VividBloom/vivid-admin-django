@@ -1,6 +1,9 @@
 from django.contrib import admin
+
 from apps.common.admin import BaseAuditAdmin
+
 from .models import Config, Dict, DictItem, OperationLog
+
 
 @admin.register(Config)
 class ConfigAdmin(BaseAuditAdmin):

@@ -1,5 +1,7 @@
 from rest_framework import serializers
-from .models import SystemSetting, AdminLog
+
+from .models import AdminLog, SystemSetting
+
 
 class SystemSettingSerializer(serializers.ModelSerializer):
     class Meta:

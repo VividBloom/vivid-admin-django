@@ -14,4 +14,5 @@ CELERY_RESULT_SERIALIZER = "json"
 CELERY_TASK_ROUTES = {
     'apps.whisper.tasks.*': {'queue': 'whisper'},
     'apps.translation.tasks.*': {'queue': 'translation'},
+    'apps.unwatermark.tasks.*': {'queue': 'unwatermark'},
 }

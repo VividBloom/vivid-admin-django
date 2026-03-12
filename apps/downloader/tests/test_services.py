@@ -2,11 +2,14 @@
 import os
 import shutil
 import tempfile
+from pathlib import Path
+from unittest.mock import MagicMock, mock_open, patch
+
 from django.test import TestCase
-from unittest.mock import MagicMock, patch, mock_open
+
 from apps.downloader.models import DownloadTask
 from apps.downloader.services import DownloaderService
-from pathlib import Path
+
 
 class DownloaderServiceTest(TestCase):
     def setUp(self):

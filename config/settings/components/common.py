@@ -1,5 +1,6 @@
 
 from datetime import timedelta
+
 from config.settings.env import BASE_DIR, env
 
 # Application definition
@@ -30,6 +31,7 @@ INSTALLED_APPS = [
     'apps.system',
     'apps.content',
     'apps.downloader',
+    'apps.unwatermark',
 ]
 
 MIDDLEWARE = [

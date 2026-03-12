@@ -1,6 +1,9 @@
 from django.contrib import admin
+
 from apps.common.admin import BaseAuditAdmin
-from .models import Category, Tag, Article, File
+
+from .models import Article, Category, File, Tag
+
 
 @admin.register(Category)
 class CategoryAdmin(BaseAuditAdmin):

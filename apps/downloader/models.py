@@ -1,5 +1,7 @@
 from django.db import models
+
 from apps.common.models import BaseAuditModel
+
 
 class DownloadTask(BaseAuditModel):
     """

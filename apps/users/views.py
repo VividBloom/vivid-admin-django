@@ -1,10 +1,12 @@
 
-from rest_framework import viewsets, permissions, status
+from django.contrib.auth.models import Group, Permission
+from rest_framework import permissions, status, viewsets
 from rest_framework.decorators import action
 from rest_framework.response import Response
-from django.contrib.auth.models import Group, Permission
+
 from .models import User
-from .serializers import UserSerializer, RoleSerializer, PermissionSerializer
+from .serializers import PermissionSerializer, RoleSerializer, UserSerializer
+
 
 class UserViewSet(viewsets.ModelViewSet):
     """

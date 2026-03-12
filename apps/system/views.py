@@ -1,15 +1,19 @@
 
-from rest_framework import viewsets, permissions, status
-from rest_framework.decorators import action
-from rest_framework.response import Response
-from drf_spectacular.utils import extend_schema, OpenApiParameter, OpenApiTypes
+from datetime import timedelta
+
 from django.contrib.auth import get_user_model
 from django.db.models import Count
 from django.utils import timezone
-from datetime import timedelta
-from .models import Config, Dict, DictItem, OperationLog
-from .serializers import ConfigSerializer, DictSerializer, DictItemSerializer, OperationLogSerializer
+from drf_spectacular.utils import OpenApiParameter, OpenApiTypes, extend_schema
+from rest_framework import permissions, status, viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
+
 from apps.content.models import Article
+
+from .models import Config, Dict, DictItem, OperationLog
+from .serializers import (ConfigSerializer, DictItemSerializer, DictSerializer,
+                          OperationLogSerializer)
 
 User = get_user_model()
 

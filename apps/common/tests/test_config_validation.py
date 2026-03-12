@@ -1,10 +1,13 @@
 
-from django.test import TestCase
-from django.conf import settings
-from unittest.mock import patch
 import os
+from unittest.mock import patch
+
 import environ
+from django.conf import settings
+from django.test import TestCase
+
 from config.settings.env import BASE_DIR
+
 
 class ConfigValidationTests(TestCase):
     def test_debug_mode(self):

@@ -1,9 +1,12 @@
 
-from django.test import TestCase
-from django.conf import settings
 import os
+
 import environ
+from django.conf import settings
+from django.test import TestCase
+
 from config.settings.env import BASE_DIR
+
 
 class EnvLoadingTests(TestCase):
     def test_correct_env_loaded(self):

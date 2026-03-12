@@ -1,5 +1,7 @@
 from django.contrib import admin
-from .models import LLMConfig, Glossary, TranslationTask, TranslationCache
+
+from .models import Glossary, LLMConfig, TranslationCache, TranslationTask
+
 
 @admin.register(LLMConfig)
 class LLMConfigAdmin(admin.ModelAdmin):

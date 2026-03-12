@@ -135,3 +135,33 @@ systemctl restart nginx
 
 - **Linux**:
   - `export DJANGO_SETTINGS_MODULE=config.settings.prod`
+
+## 9. Docker 容器化部署
+
+项目已提供 `Dockerfile` 与 `docker-compose.yml`，包含以下服务：
+
+- `web`: Django + Gunicorn（通过 Supervisor 启动）
+- `worker`: Celery Worker（处理异步任务：Whisper / Translation / Unwatermark）
+- `postgres`: PostgreSQL
+- `redis`: Redis（消息队列 / 缓存 / Constance 后端）
+- `nginx`: 反向代理 + 静态与媒体文件服务
+
+启动方式：
+
+```bash
+docker-compose up -d --build
+```
+
+常用命令：
+
+```bash
+docker-compose logs -f web
+docker-compose logs -f worker
+docker-compose exec web python manage.py migrate
+docker-compose exec web python manage.py createsuperuser
+```
+
+接口文档：
+
+- Swagger UI: `http://<host>/api/docs/`
+- OpenAPI Schema: `http://<host>/api/schema/`

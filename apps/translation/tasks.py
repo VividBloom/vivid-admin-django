@@ -1,8 +1,10 @@
-from celery import shared_task
-from .models import TranslationTask, LLMConfig
-from .services import TranslationService
 import logging
 import traceback
+
+from celery import shared_task
+
+from .models import LLMConfig, TranslationTask
+from .services import TranslationService
 
 logger = logging.getLogger(__name__)
 

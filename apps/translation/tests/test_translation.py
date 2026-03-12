@@ -1,10 +1,12 @@
-from django.test import TestCase
+from unittest.mock import MagicMock, patch
+
 from django.contrib.auth import get_user_model
-from rest_framework.test import APIClient
+from django.test import TestCase
 from rest_framework import status
-from apps.translation.models import LLMConfig, Glossary, TranslationTask
-from apps.translation.services import TranslationService, LLMService
-from unittest.mock import patch, MagicMock
+from rest_framework.test import APIClient
+
+from apps.translation.models import Glossary, LLMConfig, TranslationTask
+from apps.translation.services import LLMService, TranslationService
 
 User = get_user_model()
 

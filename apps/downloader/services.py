@@ -1,14 +1,16 @@
-import os
-import time
-import subprocess
-import logging
 import concurrent.futures
+import logging
+import os
+import subprocess
+import threading
+import time
 from pathlib import Path
+
 from django.conf import settings
 from django.db import transaction
+
 from .models import DownloadTask
 from .utils import BilibiliAPI
-import threading
 
 logger = logging.getLogger(__name__)
 

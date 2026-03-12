@@ -9,5 +9,5 @@ CONSTANCE_CONFIG = {
     'SITE_DESCRIPTION': ('企业级后台管理系统', '站点描述'),
     'MAINTENANCE_MODE': (False, '维护模式'),
     'REGISTER_ENABLED': (True, '是否开放注册'),
-    'MAX_UPLOAD_SIZE': (5242880, '最大上传限制(bytes)'),  # 5MB
+    'MAX_UPLOAD_SIZE': (10485760, '最大上传限制(bytes)'),  # 10MB
 }

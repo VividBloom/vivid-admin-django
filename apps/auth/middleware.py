@@ -1,10 +1,12 @@
 
-import re
-from django.utils.deprecation import MiddlewareMixin
-from django.core.exceptions import PermissionDenied
-from django.conf import settings
-from .models import Menu
 import logging
+import re
+
+from django.conf import settings
+from django.core.exceptions import PermissionDenied
+from django.utils.deprecation import MiddlewareMixin
+
+from .models import Menu
 
 logger = logging.getLogger(__name__)
 

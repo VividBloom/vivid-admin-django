@@ -1,10 +1,9 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.routers import DefaultRouter
 from rest_framework_simplejwt.views import TokenRefreshView
-from .views import (
-    MyTokenObtainPairView, UserViewSet, RoleViewSet, 
-    PermissionViewSet, MenuViewSet
-)
+
+from .views import (MenuViewSet, MyTokenObtainPairView, PermissionViewSet,
+                    RoleViewSet, UserViewSet)
 
 router = DefaultRouter()
 router.register(r'users', UserViewSet)

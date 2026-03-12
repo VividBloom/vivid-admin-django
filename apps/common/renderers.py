@@ -1,6 +1,8 @@
 
-from rest_framework.renderers import JSONRenderer
 import time
+
+from rest_framework.renderers import JSONRenderer
+
 
 class CustomJSONRenderer(JSONRenderer):
     """
@@ -14,9 +16,11 @@ class CustomJSONRenderer(JSONRenderer):
     }
     """
     def render(self, data, accepted_media_type=None, renderer_context=None):
+        response = renderer_context.get('response') if renderer_context else None
+        status_code = getattr(response, "status_code", 200)
         response_data = {
-            'code': 200,
-            'msg': 'success',
+            'code': status_code,
+            'msg': 'success' if status_code < 400 else 'Request Failed',
             'data': data,
             'timestamp': int(time.time())
         }
@@ -30,8 +34,6 @@ class CustomJSONRenderer(JSONRenderer):
         # DRF 默认分页格式: {count, next, previous, results}
         # 我们希望保持这个结构在 data 内部
         
-        # 获取 response 对象
-        response = renderer_context.get('response')
         if response:
             if response.status_code >= 400:
                 # 错误响应已经被 exception handler 处理，这里只需要确保格式一致
@@ -42,6 +44,6 @@ class CustomJSONRenderer(JSONRenderer):
                     response_data['msg'] = data['detail']
                     response_data['data'] = None
                 elif response_data.get('msg') == 'success':
-                     response_data['msg'] = 'Request Failed'
+                    response_data['msg'] = 'Request Failed'
 
         return super().render(response_data, accepted_media_type, renderer_context)

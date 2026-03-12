@@ -1,22 +1,24 @@
-from rest_framework import viewsets, mixins, status, filters, views
-from rest_framework.versioning import AcceptHeaderVersioning
-from rest_framework.decorators import action
-from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated
-from django_filters.rest_framework import DjangoFilterBackend
-from drf_spectacular.utils import extend_schema, OpenApiParameter
-from django.shortcuts import redirect
-from django.urls import reverse
-from django.conf import settings
 import logging
 import threading
 import urllib.parse
 
+from django.conf import settings
+from django.shortcuts import redirect
+from django.urls import reverse
+from django_filters.rest_framework import DjangoFilterBackend
+from drf_spectacular.utils import OpenApiParameter, extend_schema
+from rest_framework import filters, mixins, status, views, viewsets
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.versioning import AcceptHeaderVersioning
+
 from .models import DownloadTask
-from .serializers import DownloadTaskSerializer, DownloadTaskCreateSerializer, BilibiliDownloadSerializer
-from .services import DownloaderService
 from .permissions import IsOwnerOrReadOnly
-from .throttles import DownloadTaskThrottle, BilibiliAPIThrottle
+from .serializers import (BilibiliDownloadSerializer,
+                          DownloadTaskCreateSerializer, DownloadTaskSerializer)
+from .services import DownloaderService
+from .throttles import BilibiliAPIThrottle, DownloadTaskThrottle
 from .utils import BilibiliAPI
 
 logger = logging.getLogger(__name__)

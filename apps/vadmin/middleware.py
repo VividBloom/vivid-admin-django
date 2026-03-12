@@ -1,5 +1,7 @@
 from django.utils.deprecation import MiddlewareMixin
+
 from .models import SystemSetting
+
 
 class SystemSettingsMiddleware(MiddlewareMixin):
     """

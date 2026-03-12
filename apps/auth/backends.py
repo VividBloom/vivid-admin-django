@@ -1,7 +1,9 @@
 
 from django.contrib.auth.backends import ModelBackend
 from django.contrib.auth.models import Group, Permission
+
 from .models import RoleProfile
+
 
 class RBACBackend(ModelBackend):
     """

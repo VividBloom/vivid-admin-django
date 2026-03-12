@@ -1,7 +1,9 @@
 
-import time
 import logging
-from django.db.backends.postgresql.base import DatabaseWrapper as PostgresDatabaseWrapper
+import time
+
+from django.db.backends.postgresql.base import \
+    DatabaseWrapper as PostgresDatabaseWrapper
 from django.db.backends.utils import CursorWrapper
 
 logger = logging.getLogger('django.db.backends')

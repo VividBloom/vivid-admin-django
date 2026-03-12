@@ -1,10 +1,13 @@
 
-import time
 import json
-from django.utils.deprecation import MiddlewareMixin
+import time
+
 from django.conf import settings
+from django.utils.deprecation import MiddlewareMixin
+
+from apps.common.context import clear_current_user, set_current_user
 from apps.system.models import OperationLog
-from apps.common.context import set_current_user, clear_current_user
+
 
 class RequestUserMiddleware(MiddlewareMixin):
     """

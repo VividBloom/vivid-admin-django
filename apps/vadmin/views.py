@@ -1,10 +1,11 @@
-from rest_framework import viewsets, permissions, status
-from rest_framework.response import Response
-from rest_framework.decorators import action
 from django.contrib.auth import get_user_model
 from django.contrib.contenttypes.models import ContentType
-from .models import SystemSetting, AdminLog
-from .serializers import SystemSettingSerializer, AdminLogSerializer
+from rest_framework import permissions, status, viewsets
+from rest_framework.decorators import action
+from rest_framework.response import Response
+
+from .models import AdminLog, SystemSetting
+from .serializers import AdminLogSerializer, SystemSettingSerializer
 
 User = get_user_model()
 

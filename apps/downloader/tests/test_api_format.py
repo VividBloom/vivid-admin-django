@@ -1,8 +1,9 @@
-from rest_framework.test import APITestCase
-from rest_framework import status
+import json
+
 from django.contrib.auth import get_user_model
 from django.urls import reverse
-import json
+from rest_framework import status
+from rest_framework.test import APITestCase
 
 User = get_user_model()
 

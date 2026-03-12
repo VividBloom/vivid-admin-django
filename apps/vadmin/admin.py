@@ -1,7 +1,9 @@
 from django.contrib import admin
 from django.utils.translation import gettext_lazy as _
-from .models import SystemSetting, AdminLog
+
+from .models import AdminLog, SystemSetting
 from .options import VModelAdmin
+
 
 class SystemSettingAdmin(VModelAdmin):
     list_display = ("key", "value", "description", "is_public")

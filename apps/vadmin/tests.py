@@ -1,20 +1,22 @@
-from django.test import TestCase, Client, RequestFactory
-from django.contrib.auth import get_user_model
-from django.urls import reverse
-from .models import SystemSetting, AdminLog
-from django.contrib.contenttypes.models import ContentType
-from django.template import Template, Context
-from django.contrib import admin
-from django.contrib.admin.models import LogEntry
-from django.contrib.admin.views.main import PAGE_VAR
-from unittest.mock import MagicMock
-from .patterns.inline import VTabularInline, VStackedInline
-from .options import VModelAdmin
-from django.contrib.admin.sites import AdminSite
-from django.http import JsonResponse
-from .helpers import VInlineAdminFormSet
 import json
 import time
+from unittest.mock import MagicMock
+
+from django.contrib import admin
+from django.contrib.admin.models import LogEntry
+from django.contrib.admin.sites import AdminSite
+from django.contrib.admin.views.main import PAGE_VAR
+from django.contrib.auth import get_user_model
+from django.contrib.contenttypes.models import ContentType
+from django.http import JsonResponse
+from django.template import Context, Template
+from django.test import Client, RequestFactory, TestCase
+from django.urls import reverse
+
+from .helpers import VInlineAdminFormSet
+from .models import AdminLog, SystemSetting
+from .options import VModelAdmin
+from .patterns.inline import VStackedInline, VTabularInline
 
 User = get_user_model()
 

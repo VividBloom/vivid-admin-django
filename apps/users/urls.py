@@ -1,7 +1,8 @@
 
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from .views import UserViewSet, RoleViewSet, PermissionViewSet
+
+from .views import PermissionViewSet, RoleViewSet, UserViewSet
 
 router = DefaultRouter()
 router.register(r'users', UserViewSet)

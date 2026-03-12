@@ -1,6 +1,8 @@
 
 from rest_framework import serializers
+
 from .models import Config, Dict, DictItem, OperationLog
+
 
 class ConfigSerializer(serializers.ModelSerializer):
     class Meta:

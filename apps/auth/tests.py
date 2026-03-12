@@ -1,11 +1,12 @@
 
-from django.test import TestCase, RequestFactory
 from django.contrib.auth import get_user_model
-from django.contrib.auth.models import Group, Permission, ContentType
-from rest_framework.test import APITestCase, APIClient
+from django.contrib.auth.models import ContentType, Group, Permission
+from django.test import RequestFactory, TestCase
 from rest_framework import status
-from apps.auth.models import RoleProfile, Menu
+from rest_framework.test import APIClient, APITestCase
+
 from apps.auth.middleware import RBACMiddleware
+from apps.auth.models import Menu, RoleProfile
 from apps.auth.serializers import MenuSerializer
 
 User = get_user_model()

@@ -1,8 +1,9 @@
-from rest_framework import serializers
-from django.contrib.auth.models import Group, Permission
 from django.contrib.auth import get_user_model
-from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+from django.contrib.auth.models import Group, Permission
 from drf_spectacular.utils import extend_schema_field
+from rest_framework import serializers
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+
 from .models import Menu, RoleProfile
 
 User = get_user_model()

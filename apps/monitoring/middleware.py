@@ -1,8 +1,10 @@
-import time
 import logging
-from django.db import connection
+import time
+
 from django.conf import settings
+from django.db import connection
 from django.utils.deprecation import MiddlewareMixin
+
 from .models import SQLLog
 
 logger = logging.getLogger(__name__)

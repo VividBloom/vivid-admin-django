@@ -1,5 +1,7 @@
 from django.contrib import admin
+
 from .models import TranscriptionTask
+
 
 @admin.register(TranscriptionTask)
 class TranscriptionTaskAdmin(admin.ModelAdmin):

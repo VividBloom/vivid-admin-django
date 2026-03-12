@@ -1,6 +1,8 @@
-from django.urls import path, include
+from django.urls import include, path
 from rest_framework.routers import DefaultRouter
-from .views import DownloadTaskViewSet, BilibiliDownloadView, BilibiliCallbackView
+
+from .views import (BilibiliCallbackView, BilibiliDownloadView,
+                    DownloadTaskViewSet)
 
 router = DefaultRouter()
 # Register at the root to match /api/downloads/ URL structure when included

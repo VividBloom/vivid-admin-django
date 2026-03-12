@@ -1,10 +1,12 @@
-from django.test import TestCase
-from rest_framework.test import APIClient
-from rest_framework import status
+from unittest.mock import MagicMock, patch
+
 from django.contrib.auth import get_user_model
-from django_celery_results.models import TaskResult
 from django.core.cache import cache
-from unittest.mock import patch, MagicMock
+from django.test import TestCase
+from django_celery_results.models import TaskResult
+from rest_framework import status
+from rest_framework.test import APIClient
+
 from apps.monitoring.services import CeleryMonitorService
 
 User = get_user_model()

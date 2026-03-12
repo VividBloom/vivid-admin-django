@@ -17,6 +17,18 @@ services:
       - postgres
       - redis
 
+  worker:
+    build: .
+    command: celery -A config worker -l info -Q unwatermark,whisper,translation -n worker@%h
+    volumes:
+      - .:/app
+      - media_volume:/app/media
+    env_file:
+      - .env
+    depends_on:
+      - postgres
+      - redis
+
   postgres:
     image: postgres:14
     environment:

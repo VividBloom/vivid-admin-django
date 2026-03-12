@@ -24,6 +24,7 @@ DATABASE_ROUTERS = ['vivid_admin.db.routers.PrimaryReplicaRouter']
 LOG_FILE = env('DJANGO_LOG_FILE', default=str(BASE_DIR / 'logs' / 'django.log'))
 # Ensure logs directory exists (optional, but helpful)
 import os
+
 os.makedirs(os.path.dirname(LOG_FILE), exist_ok=True)
 
 LOGGING = {

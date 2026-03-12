@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class SQLLog(models.Model):
     """
     Model to store executed SQL queries.

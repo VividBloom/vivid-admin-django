@@ -1,7 +1,9 @@
 import hashlib
-import requests
 import logging
-from .models import TranslationCache, Glossary, LLMConfig
+
+import requests
+
+from .models import Glossary, LLMConfig, TranslationCache
 
 logger = logging.getLogger(__name__)
 

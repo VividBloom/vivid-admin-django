@@ -702,6 +702,78 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/downloads/bilibili/:
+    post:
+      operationId: downloads_bilibili_create
+      description: Bilibili 视频解析接口
+      tags:
+      - downloads
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BilibiliDownload'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BilibiliDownload'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/BilibiliDownload'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DownloadTask'
+          description: ''
+        '302':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+        '400':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+        '429':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+        '500':
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+                description: Unspecified response body
+          description: ''
+  /api/downloads/bilibili/callback/:
+    get:
+      operationId: downloads_bilibili_callback_retrieve
+      description: Bilibili OAuth Callback
+      tags:
+      - downloads
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
   /api/menus/:
     get:
       operationId: menus_list
@@ -854,6 +926,72 @@ paths:
       responses:
         '204':
           description: No response body
+  /api/monitoring/celery/queue_stats/:
+    get:
+      operationId: monitoring_celery_queue_stats_retrieve
+      tags:
+      - monitoring
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/monitoring/celery/workers/:
+    get:
+      operationId: monitoring_celery_workers_retrieve
+      tags:
+      - monitoring
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          description: No response body
+  /api/monitoring/tasks/:
+    get:
+      operationId: monitoring_tasks_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: 分页结果集中的页码。
+        schema:
+          type: integer
+      tags:
+      - monitoring
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTaskResultList'
+          description: ''
+  /api/monitoring/tasks/{id}/:
+    get:
+      operationId: monitoring_tasks_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 task result 的 唯一整数值。
+        required: true
+      tags:
+      - monitoring
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TaskResult'
+          description: ''
   /api/permissions/:
     get:
       operationId: permissions_list
@@ -1360,7 +1498,12 @@ paths:
       - cookieAuth: []
       responses:
         '200':
-          description: No response body
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: {}
+          description: ''
   /api/system/dashboard/stats/:
     get:
       operationId: system_dashboard_stats_retrieve
@@ -1802,6 +1945,520 @@ paths:
               schema:
                 $ref: '#/components/schemas/TokenVerify'
           description: ''
+  /api/translation/configs/:
+    get:
+      operationId: translation_configs_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: 分页结果集中的页码。
+        schema:
+          type: integer
+      tags:
+      - translation
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedLLMConfigList'
+          description: ''
+    post:
+      operationId: translation_configs_create
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LLMConfig'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LLMConfig'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LLMConfig'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LLMConfig'
+          description: ''
+  /api/translation/configs/{id}/:
+    get:
+      operationId: translation_configs_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 LLM配置 的 唯一整数值。
+        required: true
+      tags:
+      - translation
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LLMConfig'
+          description: ''
+    put:
+      operationId: translation_configs_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 LLM配置 的 唯一整数值。
+        required: true
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LLMConfig'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/LLMConfig'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/LLMConfig'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LLMConfig'
+          description: ''
+    patch:
+      operationId: translation_configs_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 LLM配置 的 唯一整数值。
+        required: true
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedLLMConfig'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedLLMConfig'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedLLMConfig'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LLMConfig'
+          description: ''
+    delete:
+      operationId: translation_configs_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 LLM配置 的 唯一整数值。
+        required: true
+      tags:
+      - translation
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/translation/glossary/:
+    get:
+      operationId: translation_glossary_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: 分页结果集中的页码。
+        schema:
+          type: integer
+      tags:
+      - translation
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedGlossaryList'
+          description: ''
+    post:
+      operationId: translation_glossary_create
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Glossary'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Glossary'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Glossary'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Glossary'
+          description: ''
+  /api/translation/glossary/{id}/:
+    get:
+      operationId: translation_glossary_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 术语库 的 唯一整数值。
+        required: true
+      tags:
+      - translation
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Glossary'
+          description: ''
+    put:
+      operationId: translation_glossary_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 术语库 的 唯一整数值。
+        required: true
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Glossary'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/Glossary'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/Glossary'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Glossary'
+          description: ''
+    patch:
+      operationId: translation_glossary_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 术语库 的 唯一整数值。
+        required: true
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedGlossary'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedGlossary'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedGlossary'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Glossary'
+          description: ''
+    delete:
+      operationId: translation_glossary_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 术语库 的 唯一整数值。
+        required: true
+      tags:
+      - translation
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/translation/tasks/:
+    get:
+      operationId: translation_tasks_list
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: 分页结果集中的页码。
+        schema:
+          type: integer
+      tags:
+      - translation
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTranslationTaskList'
+          description: ''
+    post:
+      operationId: translation_tasks_create
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationTask'
+          description: ''
+  /api/translation/tasks/{id}/:
+    get:
+      operationId: translation_tasks_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 翻译任务 的 UUID 字符串。
+        required: true
+      tags:
+      - translation
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationTask'
+          description: ''
+    put:
+      operationId: translation_tasks_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 翻译任务 的 UUID 字符串。
+        required: true
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationTask'
+          description: ''
+    patch:
+      operationId: translation_tasks_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 翻译任务 的 UUID 字符串。
+        required: true
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTranslationTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTranslationTask'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTranslationTask'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationTask'
+          description: ''
+    delete:
+      operationId: translation_tasks_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 翻译任务 的 UUID 字符串。
+        required: true
+      tags:
+      - translation
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/translation/tasks/batch/:
+    post:
+      operationId: translation_tasks_batch_create
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationTask'
+          description: ''
+  /api/translation/tasks/text/:
+    post:
+      operationId: translation_tasks_text_create
+      tags:
+      - translation
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TranslationTask'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranslationTask'
+          description: ''
   /api/users/:
     get:
       operationId: users_list
@@ -1969,8 +2626,857 @@ paths:
               schema:
                 $ref: '#/components/schemas/User'
           description: ''
+  /api/v1/unwatermark/tasks/:
+    get:
+      operationId: v1_unwatermark_tasks_list
+      parameters:
+      - in: query
+        name: algorithm
+        schema:
+          type: string
+          title: 算法
+          enum:
+          - auto
+          - corner_logo
+          - full_scene
+          - text
+        description: |-
+          * `auto` - 自动
+          * `corner_logo` - 角落 Logo
+          * `text` - 文字水印
+          * `full_scene` - 全图
+      - in: query
+        name: mode
+        schema:
+          type: string
+          title: 处理模式
+          enum:
+          - async
+          - sync
+        description: |-
+          * `sync` - 同步
+          * `async` - 异步
+      - name: ordering
+        required: false
+        in: query
+        description: 用于排序结果的字段。
+        schema:
+          type: string
+      - name: page
+        required: false
+        in: query
+        description: 分页结果集中的页码。
+        schema:
+          type: integer
+      - name: search
+        required: false
+        in: query
+        description: 搜索关键词。
+        schema:
+          type: string
+      - in: query
+        name: status
+        schema:
+          type: string
+          title: 状态
+          enum:
+          - canceled
+          - completed
+          - failed
+          - pending
+          - processing
+        description: |-
+          * `pending` - 等待中
+          * `processing` - 处理中
+          * `completed` - 已完成
+          * `failed` - 失败
+          * `canceled` - 已取消
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedWatermarkRemovalTaskList'
+          description: ''
+    post:
+      operationId: v1_unwatermark_tasks_create
+      summary: 创建去水印任务（同步/异步）
+      parameters:
+      - in: query
+        name: algorithm
+        schema:
+          type: string
+        description: auto / corner_logo / text / full_scene（默认 auto）
+      - in: query
+        name: mode
+        schema:
+          type: string
+        description: sync 或 async（默认 async）
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WatermarkRemovalTaskCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WatermarkRemovalTaskCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatermarkRemovalTaskCreate'
+          description: ''
+  /api/v1/unwatermark/tasks/{id}/:
+    get:
+      operationId: v1_unwatermark_tasks_retrieve
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 去水印任务 的 UUID 字符串。
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatermarkRemovalTask'
+          description: ''
+    put:
+      operationId: v1_unwatermark_tasks_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 去水印任务 的 UUID 字符串。
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WatermarkRemovalTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WatermarkRemovalTask'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatermarkRemovalTask'
+          description: ''
+    patch:
+      operationId: v1_unwatermark_tasks_partial_update
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 去水印任务 的 UUID 字符串。
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedWatermarkRemovalTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedWatermarkRemovalTask'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatermarkRemovalTask'
+          description: ''
+    delete:
+      operationId: v1_unwatermark_tasks_destroy
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 去水印任务 的 UUID 字符串。
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/v1/unwatermark/tasks/{id}/cancel/:
+    post:
+      operationId: v1_unwatermark_tasks_cancel_create
+      summary: 取消任务（仅对未完成任务有效）
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 去水印任务 的 UUID 字符串。
+        required: true
+      tags:
+      - v1
+      requestBody:
+        content:
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/WatermarkRemovalTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/WatermarkRemovalTask'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatermarkRemovalTask'
+          description: ''
+  /api/v1/unwatermark/tasks/{id}/download/:
+    get:
+      operationId: v1_unwatermark_tasks_download_retrieve
+      summary: 下载处理后的无水印图片
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 去水印任务 的 UUID 字符串。
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatermarkRemovalTask'
+          description: ''
+  /api/v1/unwatermark/tasks/{id}/status/:
+    get:
+      operationId: v1_unwatermark_tasks_status_retrieve
+      summary: 查询任务状态与进度
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 去水印任务 的 UUID 字符串。
+        required: true
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatermarkRemovalTask'
+          description: ''
+  /api/v1/unwatermark/tasks/queue_stats/:
+    get:
+      operationId: v1_unwatermark_tasks_queue_stats_retrieve
+      summary: 队列状态（管理员）
+      tags:
+      - v1
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WatermarkRemovalTask'
+          description: ''
+  /api/vadmin/logs/:
+    get:
+      operationId: vadmin_logs_list
+      description: API endpoint that allows admin logs to be viewed.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: 分页结果集中的页码。
+        schema:
+          type: integer
+      tags:
+      - vadmin
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedAdminLogList'
+          description: ''
+  /api/vadmin/logs/{id}/:
+    get:
+      operationId: vadmin_logs_retrieve
+      description: API endpoint that allows admin logs to be viewed.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 Admin Log 的 唯一整数值。
+        required: true
+      tags:
+      - vadmin
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminLog'
+          description: ''
+  /api/vadmin/logs/stats/:
+    get:
+      operationId: vadmin_logs_stats_retrieve
+      description: Return dashboard statistics.
+      tags:
+      - vadmin
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminLog'
+          description: ''
+  /api/vadmin/settings/:
+    get:
+      operationId: vadmin_settings_list
+      description: API endpoint that allows system settings to be viewed or edited.
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: 分页结果集中的页码。
+        schema:
+          type: integer
+      tags:
+      - vadmin
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSystemSettingList'
+          description: ''
+    post:
+      operationId: vadmin_settings_create
+      description: API endpoint that allows system settings to be viewed or edited.
+      tags:
+      - vadmin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SystemSetting'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SystemSetting'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SystemSetting'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemSetting'
+          description: ''
+  /api/vadmin/settings/{id}/:
+    get:
+      operationId: vadmin_settings_retrieve
+      description: API endpoint that allows system settings to be viewed or edited.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 System Setting 的 唯一整数值。
+        required: true
+      tags:
+      - vadmin
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemSetting'
+          description: ''
+    put:
+      operationId: vadmin_settings_update
+      description: API endpoint that allows system settings to be viewed or edited.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 System Setting 的 唯一整数值。
+        required: true
+      tags:
+      - vadmin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SystemSetting'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SystemSetting'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/SystemSetting'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemSetting'
+          description: ''
+    patch:
+      operationId: vadmin_settings_partial_update
+      description: API endpoint that allows system settings to be viewed or edited.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 System Setting 的 唯一整数值。
+        required: true
+      tags:
+      - vadmin
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedSystemSetting'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedSystemSetting'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedSystemSetting'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemSetting'
+          description: ''
+    delete:
+      operationId: vadmin_settings_destroy
+      description: API endpoint that allows system settings to be viewed or edited.
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: integer
+        description: 标识此 System Setting 的 唯一整数值。
+        required: true
+      tags:
+      - vadmin
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/whisper/tasks/:
+    get:
+      operationId: whisper_tasks_list
+      description: 转写任务视图集
+      parameters:
+      - name: page
+        required: false
+        in: query
+        description: 分页结果集中的页码。
+        schema:
+          type: integer
+      tags:
+      - whisper
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedTranscriptionTaskList'
+          description: ''
+    post:
+      operationId: whisper_tasks_create
+      description: 转写任务视图集
+      tags:
+      - whisper
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranscriptionTaskCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TranscriptionTaskCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TranscriptionTaskCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '201':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranscriptionTaskCreate'
+          description: ''
+  /api/whisper/tasks/{id}/:
+    get:
+      operationId: whisper_tasks_retrieve
+      description: 转写任务视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 转写任务 的 UUID 字符串。
+        required: true
+      tags:
+      - whisper
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranscriptionTask'
+          description: ''
+    put:
+      operationId: whisper_tasks_update
+      description: 转写任务视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 转写任务 的 UUID 字符串。
+        required: true
+      tags:
+      - whisper
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranscriptionTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TranscriptionTask'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TranscriptionTask'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranscriptionTask'
+          description: ''
+    patch:
+      operationId: whisper_tasks_partial_update
+      description: 转写任务视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 转写任务 的 UUID 字符串。
+        required: true
+      tags:
+      - whisper
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PatchedTranscriptionTask'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/PatchedTranscriptionTask'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/PatchedTranscriptionTask'
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranscriptionTask'
+          description: ''
+    delete:
+      operationId: whisper_tasks_destroy
+      description: 转写任务视图集
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 转写任务 的 UUID 字符串。
+        required: true
+      tags:
+      - whisper
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '204':
+          description: No response body
+  /api/whisper/tasks/{id}/download_subtitle/:
+    get:
+      operationId: whisper_tasks_download_subtitle_retrieve
+      description: 下载字幕文件
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 转写任务 的 UUID 字符串。
+        required: true
+      tags:
+      - whisper
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranscriptionTask'
+          description: ''
+  /api/whisper/tasks/{id}/status/:
+    get:
+      operationId: whisper_tasks_status_retrieve
+      description: 查询任务状态
+      parameters:
+      - in: path
+        name: id
+        schema:
+          type: string
+          format: uuid
+        description: 标识此 转写任务 的 UUID 字符串。
+        required: true
+      tags:
+      - whisper
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranscriptionTask'
+          description: ''
+  /api/whisper/tasks/languages/:
+    get:
+      operationId: whisper_tasks_languages_retrieve
+      description: 获取支持语言列表
+      tags:
+      - whisper
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranscriptionTask'
+          description: ''
+  /api/whisper/tasks/upload/:
+    post:
+      operationId: whisper_tasks_upload_create
+      description: |-
+        Custom upload endpoint to match doc requirement /api/whisper/tasks/upload/
+        Maps to create action internally.
+      tags:
+      - whisper
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TranscriptionTaskCreate'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/TranscriptionTaskCreate'
+          multipart/form-data:
+            schema:
+              $ref: '#/components/schemas/TranscriptionTaskCreate'
+        required: true
+      security:
+      - jwtAuth: []
+      - cookieAuth: []
+      responses:
+        '200':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TranscriptionTaskCreate'
+          description: ''
 components:
   schemas:
+    ActionFlagEnum:
+      enum:
+      - 1
+      - 2
+      - 3
+      type: integer
+      description: |-
+        * `1` - 添加
+        * `2` - 修改
+        * `3` - 删除
+    AdminLog:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        action_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 操作时间
+        user_email:
+          type: string
+          format: email
+          title: 电子邮件地址
+          readOnly: true
+        content_type_name:
+          type: string
+          readOnly: true
+        object_id:
+          type: string
+          nullable: true
+          title: 对象id
+        object_repr:
+          type: string
+          title: 对象表示
+          maxLength: 200
+        action_flag:
+          allOf:
+          - $ref: '#/components/schemas/ActionFlagEnum'
+          title: 动作标志
+          minimum: 0
+          maximum: 32767
+        change_message:
+          type: string
+          title: 修改消息
+      required:
+      - action_flag
+      - action_time
+      - content_type_name
+      - id
+      - object_repr
+      - user_email
+    AlgorithmEnum:
+      enum:
+      - auto
+      - corner_logo
+      - text
+      - full_scene
+      type: string
+      description: |-
+        * `auto` - 自动
+        * `corner_logo` - 角落 Logo
+        * `text` - 文字水印
+        * `full_scene` - 全图
     Article:
       type: object
       properties:
@@ -2021,7 +3527,7 @@ components:
           title: 封面
         status:
           allOf:
-          - $ref: '#/components/schemas/StatusEnum'
+          - $ref: '#/components/schemas/ArticleStatusEnum'
           title: 状态
         views:
           type: integer
@@ -2068,6 +3574,22 @@ components:
       - updated_by
       - updated_time
       - views
+    ArticleStatusEnum:
+      enum:
+      - draft
+      - published
+      type: string
+      description: |-
+        * `draft` - 草稿
+        * `published` - 发布
+    BilibiliDownload:
+      type: object
+      properties:
+        url:
+          type: string
+          description: Bilibili视频链接
+      required:
+      - url
     Category:
       type: object
       properties:
@@ -2215,6 +3737,83 @@ components:
       - id
       - label
       - value
+    DownloadTask:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        bvid:
+          type: string
+          title: BV号
+          maxLength: 20
+        title:
+          type: string
+          readOnly: true
+          title: 视频标题
+        url:
+          type: string
+          format: uri
+          title: 视频地址
+          maxLength: 500
+        file_path:
+          type: string
+          readOnly: true
+          nullable: true
+          title: 文件路径
+        file_size:
+          type: integer
+          readOnly: true
+          title: 文件大小(字节)
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status63fEnum'
+          readOnly: true
+          title: 状态
+        status_display:
+          type: string
+          readOnly: true
+        progress:
+          type: integer
+          readOnly: true
+          title: 进度(%)
+        error_message:
+          type: string
+          readOnly: true
+          nullable: true
+          title: 错误信息
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        created_by:
+          type: integer
+          readOnly: true
+          title: 创建人
+        created_by_username:
+          type: string
+          readOnly: true
+      required:
+      - bvid
+      - created_by
+      - created_by_username
+      - created_time
+      - error_message
+      - file_path
+      - file_size
+      - id
+      - progress
+      - status
+      - status_display
+      - title
+      - updated_time
+      - url
     File:
       type: object
       properties:
@@ -2275,6 +3874,124 @@ components:
       - updated_time
       - uploader
       - uploader_name
+    Glossary:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        source_term:
+          type: string
+          title: 源术语
+          maxLength: 255
+        target_term:
+          type: string
+          title: 目标术语
+          maxLength: 255
+        source_lang:
+          type: string
+          default: en
+          title: 源语言
+          maxLength: 10
+        target_lang:
+          type: string
+          default: zh
+          title: 目标语言
+          maxLength: 10
+        domain:
+          type: string
+          nullable: true
+          title: 领域
+          description: '例如: tech, medical'
+          maxLength: 50
+        is_active:
+          type: boolean
+          title: 是否启用
+        created_by:
+          type: integer
+          readOnly: true
+          title: 创建人
+        updated_by:
+          type: integer
+          readOnly: true
+          title: 修改人
+      required:
+      - created_by
+      - created_time
+      - id
+      - source_term
+      - target_term
+      - updated_by
+      - updated_time
+    LLMConfig:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        name:
+          type: string
+          title: 配置名称
+          maxLength: 50
+        provider:
+          allOf:
+          - $ref: '#/components/schemas/ProviderEnum'
+          title: 服务提供商
+        base_url:
+          type: string
+          format: uri
+          title: API地址
+          description: '例如: http://localhost:11434/v1'
+          maxLength: 200
+        model_name:
+          type: string
+          title: 模型名称
+          description: '例如: qwen:7b, llama3'
+          maxLength: 100
+        api_key:
+          type: string
+          nullable: true
+          maxLength: 255
+        is_active:
+          type: boolean
+          title: 是否启用
+        created_by:
+          type: integer
+          readOnly: true
+          title: 创建人
+        updated_by:
+          type: integer
+          readOnly: true
+          title: 修改人
+      required:
+      - base_url
+      - created_by
+      - created_time
+      - id
+      - model_name
+      - name
+      - updated_by
+      - updated_time
     Menu:
       type: object
       properties:
@@ -2320,13 +4037,24 @@ components:
           type: boolean
           title: 是否可见
         children:
-          type: string
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
           readOnly: true
       required:
       - children
       - id
       - name
       - permission_codename
+    ModeEnum:
+      enum:
+      - sync
+      - async
+      type: string
+      description: |-
+        * `sync` - 同步
+        * `async` - 异步
     MyTokenObtainPair:
       type: object
       properties:
@@ -2418,6 +4146,29 @@ components:
       - updated_time
       - user
       - username
+    PaginatedAdminLogList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/AdminLog'
     PaginatedArticleList:
       type: object
       required:
@@ -2556,6 +4307,52 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/File'
+    PaginatedGlossaryList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/Glossary'
+    PaginatedLLMConfigList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/LLMConfig'
     PaginatedMenuList:
       type: object
       required:
@@ -2648,6 +4445,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Role'
+    PaginatedSystemSettingList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SystemSetting'
     PaginatedTagList:
       type: object
       required:
@@ -2671,6 +4491,75 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/Tag'
+    PaginatedTaskResultList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TaskResult'
+    PaginatedTranscriptionTaskList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TranscriptionTask'
+    PaginatedTranslationTaskList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/TranslationTask'
     PaginatedUserList:
       type: object
       required:
@@ -2694,6 +4583,29 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/User'
+    PaginatedWatermarkRemovalTaskList:
+      type: object
+      required:
+      - count
+      - results
+      properties:
+        count:
+          type: integer
+          example: 123
+        next:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=4
+        previous:
+          type: string
+          nullable: true
+          format: uri
+          example: http://api.example.org/accounts/?page=2
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/WatermarkRemovalTask'
     PatchedArticle:
       type: object
       properties:
@@ -2744,7 +4656,7 @@ components:
           title: 封面
         status:
           allOf:
-          - $ref: '#/components/schemas/StatusEnum'
+          - $ref: '#/components/schemas/ArticleStatusEnum'
           title: 状态
         views:
           type: integer
@@ -2948,6 +4860,107 @@ components:
           readOnly: true
           nullable: true
           title: 上传者
+    PatchedGlossary:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        source_term:
+          type: string
+          title: 源术语
+          maxLength: 255
+        target_term:
+          type: string
+          title: 目标术语
+          maxLength: 255
+        source_lang:
+          type: string
+          default: en
+          title: 源语言
+          maxLength: 10
+        target_lang:
+          type: string
+          default: zh
+          title: 目标语言
+          maxLength: 10
+        domain:
+          type: string
+          nullable: true
+          title: 领域
+          description: '例如: tech, medical'
+          maxLength: 50
+        is_active:
+          type: boolean
+          title: 是否启用
+        created_by:
+          type: integer
+          readOnly: true
+          title: 创建人
+        updated_by:
+          type: integer
+          readOnly: true
+          title: 修改人
+    PatchedLLMConfig:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        name:
+          type: string
+          title: 配置名称
+          maxLength: 50
+        provider:
+          allOf:
+          - $ref: '#/components/schemas/ProviderEnum'
+          title: 服务提供商
+        base_url:
+          type: string
+          format: uri
+          title: API地址
+          description: '例如: http://localhost:11434/v1'
+          maxLength: 200
+        model_name:
+          type: string
+          title: 模型名称
+          description: '例如: qwen:7b, llama3'
+          maxLength: 100
+        api_key:
+          type: string
+          nullable: true
+          maxLength: 255
+        is_active:
+          type: boolean
+          title: 是否启用
+        created_by:
+          type: integer
+          readOnly: true
+          title: 创建人
+        updated_by:
+          type: integer
+          readOnly: true
+          title: 修改人
     PatchedMenu:
       type: object
       properties:
@@ -2993,7 +5006,10 @@ components:
           type: boolean
           title: 是否可见
         children:
-          type: string
+          type: array
+          items:
+            type: object
+            additionalProperties: {}
           readOnly: true
     PatchedRole:
       type: object
@@ -3014,6 +5030,24 @@ components:
           nullable: true
         description:
           type: string
+    PatchedSystemSetting:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        key:
+          type: string
+          title: 键
+          maxLength: 100
+        value:
+          type: string
+          title: 当前值
+        description:
+          type: string
+          maxLength: 255
+        is_public:
+          type: boolean
     PatchedTag:
       type: object
       properties:
@@ -3042,6 +5076,119 @@ components:
           type: integer
           readOnly: true
           title: 修改人
+    PatchedTranscriptionTask:
+      type: object
+      description: 转写任务序列化器
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        original_filename:
+          type: string
+          readOnly: true
+          title: 原始文件名
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status63fEnum'
+          readOnly: true
+          title: 状态
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        language:
+          type: string
+          readOnly: true
+          title: 语言
+          description: 目标语言代码，如 en, zh
+        duration:
+          type: number
+          format: double
+          readOnly: true
+          nullable: true
+          title: 时长(秒)
+        error_message:
+          type: string
+          readOnly: true
+          title: 错误信息
+        detected_language:
+          type: string
+          readOnly: true
+          title: 检测到的语言
+        subtitle_cn:
+          type: string
+          readOnly: true
+          title: 中文字幕
+        subtitle_en:
+          type: string
+          readOnly: true
+          title: 英文字幕
+        subtitle_bilingual:
+          type: string
+          readOnly: true
+          title: 双语字幕
+    PatchedTranslationTask:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        text:
+          type: string
+          title: 待翻译文本
+        source_lang:
+          type: string
+          title: 源语言
+          maxLength: 10
+        target_lang:
+          type: string
+          title: 目标语言
+          maxLength: 10
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status63fEnum'
+          readOnly: true
+          title: 状态
+        result:
+          type: string
+          readOnly: true
+          nullable: true
+          title: 翻译结果
+        error_message:
+          type: string
+          readOnly: true
+          nullable: true
+          title: 错误信息
+        created_by:
+          type: integer
+          readOnly: true
+          title: 创建人
+        updated_by:
+          type: integer
+          readOnly: true
+          title: 修改人
+        llm_config:
+          type: integer
+          nullable: true
+          title: LLM配置
     PatchedUser:
       type: object
       properties:
@@ -3091,6 +5238,106 @@ components:
           type: string
           format: date-time
           readOnly: true
+    PatchedWatermarkRemovalTask:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        original_filename:
+          type: string
+          readOnly: true
+          title: 原始文件名
+        mode:
+          allOf:
+          - $ref: '#/components/schemas/ModeEnum'
+          readOnly: true
+          title: 处理模式
+        algorithm:
+          allOf:
+          - $ref: '#/components/schemas/AlgorithmEnum'
+          readOnly: true
+          title: 算法
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WatermarkRemovalTaskStatusEnum'
+          readOnly: true
+          title: 状态
+        progress:
+          type: integer
+          readOnly: true
+          title: 进度(0-100)
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        started_time:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: 开始时间
+        finished_time:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: 完成时间
+        input_size_bytes:
+          type: integer
+          readOnly: true
+          title: 输入大小(字节)
+        input_width:
+          type: integer
+          readOnly: true
+          title: 输入宽度
+        input_height:
+          type: integer
+          readOnly: true
+          title: 输入高度
+        input_format:
+          type: string
+          readOnly: true
+          title: 输入格式
+        output_size_bytes:
+          type: integer
+          readOnly: true
+          title: 输出大小(字节)
+        output_format:
+          type: string
+          readOnly: true
+          title: 输出格式
+        processing_ms:
+          type: integer
+          readOnly: true
+          title: 处理耗时(ms)
+        peak_memory_kb:
+          type: integer
+          readOnly: true
+          title: 峰值内存(KB)
+        error_code:
+          type: string
+          readOnly: true
+          title: 错误码
+        error_message:
+          type: string
+          readOnly: true
+          title: 错误信息
+        download_url:
+          type: string
+          nullable: true
+          readOnly: true
+        status_url:
+          type: string
+          nullable: true
+          readOnly: true
     Permission:
       type: object
       properties:
@@ -3113,6 +5360,16 @@ components:
       - content_type
       - id
       - name
+    ProviderEnum:
+      enum:
+      - ollama
+      - vllm
+      - openai
+      type: string
+      description: |-
+        * `ollama` - Ollama
+        * `vllm` - vLLM
+        * `openai` - OpenAI
     Role:
       type: object
       properties:
@@ -3135,14 +5392,40 @@ components:
       required:
       - id
       - name
-    StatusEnum:
+    Status63fEnum:
       enum:
-      - draft
-      - published
+      - pending
+      - processing
+      - completed
+      - failed
       type: string
       description: |-
-        * `draft` - 草稿
-        * `published` - 发布
+        * `pending` - 等待中
+        * `processing` - 处理中
+        * `completed` - 已完成
+        * `failed` - 失败
+    SystemSetting:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        key:
+          type: string
+          title: 键
+          maxLength: 100
+        value:
+          type: string
+          title: 当前值
+        description:
+          type: string
+          maxLength: 255
+        is_public:
+          type: boolean
+      required:
+      - id
+      - key
+      - value
     Tag:
       type: object
       properties:
@@ -3178,6 +5461,102 @@ components:
       - name
       - updated_by
       - updated_time
+    TaskResult:
+      type: object
+      properties:
+        id:
+          type: integer
+          readOnly: true
+        task_id:
+          type: string
+          description: Celery ID for the Task that was run
+          maxLength: 255
+        periodic_task_name:
+          type: string
+          nullable: true
+          description: Name of the Periodic Task which was run
+          maxLength: 255
+        task_name:
+          type: string
+          nullable: true
+          description: Name of the Task which was run
+          maxLength: 255
+        task_args:
+          type: string
+          nullable: true
+          title: Task Positional Arguments
+          description: JSON representation of the positional arguments used with the
+            task
+        task_kwargs:
+          type: string
+          nullable: true
+          title: Task Named Arguments
+          description: JSON representation of the named arguments used with the task
+        status:
+          type: string
+          title: Task State
+          description: Current state of the task being run
+          maxLength: 50
+        worker:
+          type: string
+          nullable: true
+          description: Worker that executes the task
+          maxLength: 100
+        content_type:
+          type: string
+          title: Result Content Type
+          description: Content type of the result data
+          maxLength: 128
+        content_encoding:
+          type: string
+          title: Result Encoding
+          description: The encoding used to save the task result data
+          maxLength: 64
+        result:
+          type: string
+          readOnly: true
+          nullable: true
+          title: Result Data
+          description: The data returned by the task.  Use content_encoding and content_type
+            fields to read.
+        date_created:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Created DateTime
+          description: Datetime field when the task result was created in UTC
+        date_started:
+          type: string
+          format: date-time
+          nullable: true
+          title: Started DateTime
+          description: Datetime field when the task was started in UTC
+        date_done:
+          type: string
+          format: date-time
+          readOnly: true
+          title: Completed DateTime
+          description: Datetime field when the task was completed in UTC
+        traceback:
+          type: string
+          nullable: true
+          description: Text of the traceback if the task generated one
+        meta:
+          type: string
+          readOnly: true
+          nullable: true
+          title: Task Meta Information
+          description: JSON meta information about the task, such as information on
+            child tasks
+      required:
+      - content_encoding
+      - content_type
+      - date_created
+      - date_done
+      - id
+      - meta
+      - result
+      - task_id
     TokenObtainPair:
       type: object
       properties:
@@ -3217,6 +5596,154 @@ components:
           writeOnly: true
       required:
       - token
+    TranscriptionTask:
+      type: object
+      description: 转写任务序列化器
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        original_filename:
+          type: string
+          readOnly: true
+          title: 原始文件名
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status63fEnum'
+          readOnly: true
+          title: 状态
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        language:
+          type: string
+          readOnly: true
+          title: 语言
+          description: 目标语言代码，如 en, zh
+        duration:
+          type: number
+          format: double
+          readOnly: true
+          nullable: true
+          title: 时长(秒)
+        error_message:
+          type: string
+          readOnly: true
+          title: 错误信息
+        detected_language:
+          type: string
+          readOnly: true
+          title: 检测到的语言
+        subtitle_cn:
+          type: string
+          readOnly: true
+          title: 中文字幕
+        subtitle_en:
+          type: string
+          readOnly: true
+          title: 英文字幕
+        subtitle_bilingual:
+          type: string
+          readOnly: true
+          title: 双语字幕
+      required:
+      - created_time
+      - detected_language
+      - duration
+      - error_message
+      - id
+      - language
+      - original_filename
+      - status
+      - subtitle_bilingual
+      - subtitle_cn
+      - subtitle_en
+      - updated_time
+    TranscriptionTaskCreate:
+      type: object
+      description: 创建转写任务序列化器
+      properties:
+        video_file:
+          type: string
+          format: uri
+        language:
+          type: string
+          default: auto
+      required:
+      - video_file
+    TranslationTask:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        text:
+          type: string
+          title: 待翻译文本
+        source_lang:
+          type: string
+          title: 源语言
+          maxLength: 10
+        target_lang:
+          type: string
+          title: 目标语言
+          maxLength: 10
+        status:
+          allOf:
+          - $ref: '#/components/schemas/Status63fEnum'
+          readOnly: true
+          title: 状态
+        result:
+          type: string
+          readOnly: true
+          nullable: true
+          title: 翻译结果
+        error_message:
+          type: string
+          readOnly: true
+          nullable: true
+          title: 错误信息
+        created_by:
+          type: integer
+          readOnly: true
+          title: 创建人
+        updated_by:
+          type: integer
+          readOnly: true
+          title: 修改人
+        llm_config:
+          type: integer
+          nullable: true
+          title: LLM配置
+      required:
+      - created_by
+      - created_time
+      - error_message
+      - id
+      - result
+      - status
+      - text
+      - updated_by
+      - updated_time
     User:
       type: object
       properties:
@@ -3271,6 +5798,155 @@ components:
       - id
       - role_names
       - username
+    WatermarkRemovalTask:
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          readOnly: true
+        original_filename:
+          type: string
+          readOnly: true
+          title: 原始文件名
+        mode:
+          allOf:
+          - $ref: '#/components/schemas/ModeEnum'
+          readOnly: true
+          title: 处理模式
+        algorithm:
+          allOf:
+          - $ref: '#/components/schemas/AlgorithmEnum'
+          readOnly: true
+          title: 算法
+        status:
+          allOf:
+          - $ref: '#/components/schemas/WatermarkRemovalTaskStatusEnum'
+          readOnly: true
+          title: 状态
+        progress:
+          type: integer
+          readOnly: true
+          title: 进度(0-100)
+        created_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 创建时间
+        updated_time:
+          type: string
+          format: date-time
+          readOnly: true
+          title: 修改时间
+        started_time:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: 开始时间
+        finished_time:
+          type: string
+          format: date-time
+          readOnly: true
+          nullable: true
+          title: 完成时间
+        input_size_bytes:
+          type: integer
+          readOnly: true
+          title: 输入大小(字节)
+        input_width:
+          type: integer
+          readOnly: true
+          title: 输入宽度
+        input_height:
+          type: integer
+          readOnly: true
+          title: 输入高度
+        input_format:
+          type: string
+          readOnly: true
+          title: 输入格式
+        output_size_bytes:
+          type: integer
+          readOnly: true
+          title: 输出大小(字节)
+        output_format:
+          type: string
+          readOnly: true
+          title: 输出格式
+        processing_ms:
+          type: integer
+          readOnly: true
+          title: 处理耗时(ms)
+        peak_memory_kb:
+          type: integer
+          readOnly: true
+          title: 峰值内存(KB)
+        error_code:
+          type: string
+          readOnly: true
+          title: 错误码
+        error_message:
+          type: string
+          readOnly: true
+          title: 错误信息
+        download_url:
+          type: string
+          nullable: true
+          readOnly: true
+        status_url:
+          type: string
+          nullable: true
+          readOnly: true
+      required:
+      - algorithm
+      - created_time
+      - download_url
+      - error_code
+      - error_message
+      - finished_time
+      - id
+      - input_format
+      - input_height
+      - input_size_bytes
+      - input_width
+      - mode
+      - original_filename
+      - output_format
+      - output_size_bytes
+      - peak_memory_kb
+      - processing_ms
+      - progress
+      - started_time
+      - status
+      - status_url
+      - updated_time
+    WatermarkRemovalTaskCreate:
+      type: object
+      properties:
+        input_image:
+          type: string
+          format: uri
+        mode:
+          $ref: '#/components/schemas/ModeEnum'
+        algorithm:
+          $ref: '#/components/schemas/AlgorithmEnum'
+      required:
+      - input_image
+    WatermarkRemovalTaskStatusEnum:
+      enum:
+      - pending
+      - processing
+      - completed
+      - failed
+      - canceled
+      type: string
+      description: |-
+        * `pending` - 等待中
+        * `processing` - 处理中
+        * `completed` - 已完成
+        * `failed` - 失败
+        * `canceled` - 已取消
   securitySchemes:
     cookieAuth:
       type: apiKey

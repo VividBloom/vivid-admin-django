@@ -1,9 +1,11 @@
 from django.contrib import admin
-from django.contrib.auth.admin import UserAdmin, GroupAdmin
+from django.contrib.auth.admin import GroupAdmin, UserAdmin
 from django.contrib.auth.models import Group
 from django.utils.translation import gettext_lazy as _
-from .models import User, Role
+
 from apps.auth.models import RoleProfile
+
+from .models import Role, User
 
 # Try to unregister Group to avoid AlreadyRegistered errors if auth app does it too
 try:

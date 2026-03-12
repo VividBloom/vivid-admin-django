@@ -1,4 +1,5 @@
-from rest_framework.throttling import UserRateThrottle, AnonRateThrottle
+from rest_framework.throttling import AnonRateThrottle, UserRateThrottle
+
 
 class DownloadTaskThrottle(UserRateThrottle):
     rate = '100/hour'

@@ -1,8 +1,10 @@
 
-from django.db import models
 from django.contrib.auth.models import AbstractUser, Group
+from django.db import models
 from django.utils.translation import gettext_lazy as _
+
 from apps.common.models import BaseAuditModel
+
 
 class User(AbstractUser, BaseAuditModel):
     """自定义用户模型"""

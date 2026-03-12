@@ -1,5 +1,7 @@
 from rest_framework import serializers
+
 from .models import DownloadTask
+
 
 class DownloadTaskSerializer(serializers.ModelSerializer):
     status_display = serializers.CharField(source='get_status_display', read_only=True)

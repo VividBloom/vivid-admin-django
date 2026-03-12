@@ -1,8 +1,10 @@
 
-from django.test import TestCase
-from django.conf import settings
-from constance import config
 from datetime import timedelta
+
+from constance import config
+from django.conf import settings
+from django.test import TestCase
+
 
 class ConfigTests(TestCase):
     def test_essential_settings(self):

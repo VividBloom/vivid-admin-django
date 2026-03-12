@@ -1,6 +1,6 @@
+import json
 import os
 import re
-import json
 
 APPS_DIR = r'd:\workspaces\sites\vivid_admin\apps'
 README_FILENAME = 'README.md'

@@ -1,6 +1,8 @@
 
 from rest_framework import serializers
-from .models import Article, Category, Tag, File
+
+from .models import Article, Category, File, Tag
+
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:

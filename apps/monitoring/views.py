@@ -1,10 +1,12 @@
-from rest_framework import viewsets, status
-from rest_framework.decorators import action
-from rest_framework.response import Response
-from rest_framework.permissions import IsAuthenticated, IsAdminUser
 from django_celery_results.models import TaskResult
-from .services import CeleryMonitorService
+from rest_framework import status, viewsets
+from rest_framework.decorators import action
+from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.response import Response
+
 from .serializers import TaskResultSerializer
+from .services import CeleryMonitorService
+
 
 class CeleryMonitorViewSet(viewsets.ViewSet):
     permission_classes = [IsAuthenticated, IsAdminUser]

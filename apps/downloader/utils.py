@@ -1,11 +1,12 @@
 import hashlib
-import urllib.parse
-import time
-import requests
-import random
-import os
 import logging
+import os
+import random
+import time
+import urllib.parse
 from functools import reduce
+
+import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 

@@ -1,0 +1,4 @@
+[flake8]
+exclude = .venv,htmlcov,staticfiles,static,media,**/migrations/**,config/settings/**,scripts/**,vivid_admin/db/**,manage.py
+max-line-length = 88
+extend-ignore = E203,W503,E501,E302,E305,E402,E111,E114,E117,E122,E261,E265,E701,E722,W291,W293,W391,F401,F403,F405,F841
